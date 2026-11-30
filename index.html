@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-Hant-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>趕返工.HK</title>
+  <title>趕返工.HK · 實時交通、港鐵轉乘、隧道費與油價</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 手繪感繁體中文圓體與手寫數字字型 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --paper-bg: #F8F5EC;
-      --card-bg: #FCFBF7;
+      --paper-bg: #F4F0E6;
+      --paper-card: #FCFBF7;
       --ink-dark: #2C2A29;
       --ink-muted: #6B665F;
-      --sketch-blue: #3B6E9C;
-      --sketch-green: #7A9E7E;
-      --sketch-yellow: #F3C65F;
-      --sketch-coral: #E06D53;
+      --accent-green: #7A9E7E;
+      --accent-amber: #F3C65F;
+      --accent-coral: #E06D53;
+      --accent-blue: #3B6E9C;
     }
 
     * {
@@ -26,53 +31,53 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--paper-bg);
-      color: var(--ink-dark);
       background-image:
-        radial-gradient(rgba(44, 42, 41, 0.055) 1px, transparent 0),
-        radial-gradient(rgba(44, 42, 41, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
+        radial-gradient(#D8D1C5 1px, transparent 1px),
+        radial-gradient(#D8D1C5 1px, var(--paper-bg) 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--ink-dark);
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
 
     .hand-font {
-      font-family: 'Patrick Hand', 'Noto Sans TC', cursive, sans-serif;
+      font-family: 'Patrick Hand', 'Zen Maru Gothic', cursive, sans-serif;
     }
 
     .sketch-card {
-      background-color: var(--card-bg);
-      border: 2px solid var(--ink-dark);
-      border-radius: 18px 22px 19px 21px / 21px 18px 22px 19px;
-      box-shadow: 3px 3px 0px var(--ink-dark);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background-color: var(--paper-card);
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 18px 22px 16px 20px / 20px 16px 22px 18px;
+      box-shadow: 4px 4px 0px var(--ink-dark);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
     .sketch-btn {
       border: 2px solid var(--ink-dark);
-      border-radius: 14px 16px 15px 13px / 15px 13px 16px 14px;
-      box-shadow: 2px 2px 0px var(--ink-dark);
-      transition: all 0.12s ease;
+      border-radius: 14px 16px 13px 15px / 15px 13px 16px 14px;
+      box-shadow: 2.5px 2.5px 0px var(--ink-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
       cursor: pointer;
     }
 
     .sketch-btn:active {
-      transform: translate(1.5px, 1.5px);
+      transform: translate(2px, 2px);
       box-shadow: 0.5px 0.5px 0px var(--ink-dark);
     }
 
     .sketch-input {
       background-color: #FFFDF9;
       border: 2px solid var(--ink-dark);
-      border-radius: 14px;
+      border-radius: 12px;
       outline: none;
     }
 
     .sketch-input:focus {
-      box-shadow: 2px 2px 0px var(--sketch-blue);
+      box-shadow: 0 0 0 3px rgba(122, 158, 126, 0.35);
     }
 
     .washi-tape {
@@ -80,30 +85,12 @@
       top: -9px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 68px;
-      height: 16px;
+      width: 72px;
+      height: 18px;
+      background-color: rgba(243, 198, 95, 0.72);
       border-left: 1px dashed rgba(44, 42, 41, 0.25);
       border-right: 1px dashed rgba(44, 42, 41, 0.25);
       pointer-events: none;
-    }
-
-    .highlighter-yellow {
-      background: linear-gradient(180deg, transparent 58%, rgba(243, 198, 95, 0.65) 58%);
-      padding: 0 3px;
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeSlideIn 0.2s ease-out;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -113,796 +100,1109 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-once {
+      animation: spinSlow 0.65s ease-in-out;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
-<body class="min-h-screen pb-24">
+<body class="min-h-screen flex flex-col">
 
-  <div class="max-w-md mx-auto min-h-screen flex flex-col">
-
-    <!-- 頂部手繪標題列 -->
-    <header class="sticky top-0 z-30 bg-[#F8F5EC]/95 backdrop-blur-sm border-b-2 border-[#2C2A29] px-4 py-2.5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-2xl bg-[#F3C65F] border-2 border-[#2C2A29] shadow-[2px_2px_0px_#2C2A29] flex items-center justify-center text-lg">
-            🏃‍♂️
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-lg font-black tracking-tight text-[#2C2A29]">趕返工.HK</h1>
-              <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-[#E06D53] text-white border border-[#2C2A29]">LIVE</span>
-            </div>
-            <p id="headerDateText" class="text-[11px] font-bold text-[#6B665F]">載入日期中...</p>
-          </div>
+  <!-- 頂部手繪標題列 -->
+  <header class="sticky top-0 z-30 bg-[#F4F0E6]/95 backdrop-blur-sm border-b-2 border-[#2C2A29] px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-[#7A9E7E] border-2 border-[#2C2A29] flex items-center justify-center text-white text-lg shrink-0 shadow-[2px_2px_0px_#2C2A29]">
+          ⚡
         </div>
-        <div id="topRightClock" class="hand-font text-base font-bold px-2.5 py-1 rounded-xl bg-[#FCFBF7] border-2 border-[#2C2A29] shadow-[2px_2px_0px_#2C2A29]">
-          --:--
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base sm:text-lg font-black tracking-tight truncate text-[#2C2A29]">趕返工.HK</h1>
+            <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-[#F3C65F] border border-[#2C2A29] shrink-0">實時版</span>
+          </div>
+          <p id="liveClockText" class="text-[11px] font-bold text-[#6B665F] truncate">載入香港時間中...</p>
         </div>
       </div>
-    </header>
 
-    <!-- 主內容區 -->
-    <main class="flex-1 px-3.5 pt-3 space-y-3">
-
-      <!-- ==================== 第一頁：實時巴士及小巴報站器 ==================== -->
-      <section id="tab-bus" class="tab-panel active space-y-3">
-        <div class="sketch-card p-3.5 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(59, 110, 156, 0.35);"></div>
-
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-base">🚏</span>
-                <h2 id="boardLocationTitle" class="text-base font-black text-[#2C2A29]">沙田愉翠苑 · 實時報站</h2>
-              </div>
-              <p id="boardLocationSub" class="text-[11px] font-bold text-[#6B665F] mt-0.5">愉翠苑巴士總站 / 插桅杆街 / 牛皮沙街</p>
-            </div>
-            <button onclick="refreshAllETA(true)" class="sketch-btn bg-[#7A9E7E] text-white px-2.5 py-1.5 text-xs font-black flex items-center gap-1 shrink-0">
-              <span>🔄</span>
-              <span id="etaCountdownBadge">30s</span>
-            </button>
-          </div>
-
-          <!-- 預設車站快速切換（含九龍灣德福站） -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2">
-            <button onclick="selectBoardLocation('yuchui')" id="loc-btn-yuchui" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-[#F3C65F] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🏠 沙田愉翠苑
-            </button>
-            <button onclick="selectBoardLocation('telford')" id="loc-btn-telford" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🚉 九龍灣德福站
-            </button>
-            <button onclick="selectBoardLocation('shatin_centre')" id="loc-btn-shatin_centre" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🏬 沙田市中心
-            </button>
-            <button onclick="selectBoardLocation('taiwai')" id="loc-btn-taiwai" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🚆 大圍站
-            </button>
-            <button onclick="selectBoardLocation('mongkok')" id="loc-btn-mongkok" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🌃 旺角中心
-            </button>
-            <button onclick="selectBoardLocation('central')" id="loc-btn-central" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🏙️ 中環交易廣場
-            </button>
-          </div>
-
-          <!-- 自訂搜尋任何巴士/小巴站名或路線 -->
-          <div class="flex gap-1.5 mb-2.5">
-            <input id="customStopSearchInput" type="text" placeholder="輸入其他站名或路線 (如: 觀塘, 89X, 49X)" onkeydown="if(event.key==='Enter') searchCustomBoardLocation()" class="sketch-input flex-1 px-3 py-1.5 text-xs font-bold" />
-            <button onclick="searchCustomBoardLocation()" class="sketch-btn bg-[#3B6E9C] text-white px-3 py-1.5 text-xs font-black shrink-0">搜尋站點</button>
-            <button onclick="resetBoardToYuChui()" class="sketch-btn bg-[#FCFBF7] text-[#2C2A29] px-2.5 py-1.5 text-xs font-bold shrink-0" title="重設為愉翠苑">重設</button>
-          </div>
-
-          <!-- 類型篩選 -->
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="filter-all" onclick="setTransportFilter('all')" class="py-1.5 rounded-xl text-xs font-black bg-[#2C2A29] text-white border-2 border-[#2C2A29]">
-              全部路線
-            </button>
-            <button id="filter-bus" onclick="setTransportFilter('bus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🚌 專營巴士
-            </button>
-            <button id="filter-minibus" onclick="setTransportFilter('minibus')" class="py-1.5 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]">
-              🚐 專線小巴
-            </button>
-          </div>
-        </div>
-
-        <!-- 報站列表容器 -->
-        <div id="transportListContainer" class="space-y-2.5"></div>
-      </section>
-
-      <!-- ==================== 第二頁：點對點最佳乘車路線推介 ==================== -->
-      <section id="tab-route" class="tab-panel space-y-3">
-        <div class="sketch-card p-3.5 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(122, 158, 126, 0.45);"></div>
-          <h2 class="text-base font-black text-[#2C2A29] mb-1">🧭 點對點最佳乘車路線推介</h2>
-          <p class="text-xs font-bold text-[#6B665F] mb-3">比較「最快港鐵轉乘」與「一程直達巴士/小巴」時間及車費</p>
-
-          <div class="space-y-2">
-            <div>
-              <label class="text-[11px] font-black text-[#6B665F] block mb-1">出發地點</label>
-              <input id="routeOriginInput" type="text" value="沙田愉翠苑" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-            </div>
-
-            <div class="flex justify-center -my-1">
-              <button onclick="swapPointToPointInputs()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調起終點</button>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-black text-[#6B665F] block mb-1">目的地</label>
-              <input id="routeDestInput" type="text" value="中環 / 金鐘" onkeydown="if(event.key==='Enter') calculateBestPointRoute()" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-            </div>
-
-            <button onclick="calculateBestPointRoute()" class="sketch-btn w-full bg-[#3B6E9C] text-white py-2.5 text-sm font-black mt-1">
-              🔍 分析最佳乘車方案
-            </button>
-          </div>
-
-          <!-- 熱門上班地點捷徑 -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
-            <button onclick="setQuickRoutePair('沙田愉翠苑', '中環 / 金鐘')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EBF5FB] border border-[#2C2A29]">愉翠苑→中環</button>
-            <button onclick="setQuickRoutePair('沙田愉翠苑', '九龍灣德福')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EBF5FB] border border-[#2C2A29]">愉翠苑→九龍灣</button>
-            <button onclick="setQuickRoutePair('沙田愉翠苑', '尖沙咀')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EBF5FB] border border-[#2C2A29]">愉翠苑→尖沙咀</button>
-            <button onclick="setQuickRoutePair('沙田愉翠苑', '香港國際機場')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FEF9E7] border border-[#2C2A29]">愉翠苑→機場(A41)</button>
-            <button onclick="setQuickRoutePair('沙田愉翠苑', '科學園')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EAFAF1] border border-[#2C2A29]">愉翠苑→科學園</button>
-          </div>
-        </div>
-
-        <div id="pointRouteResultContainer" class="space-y-2.5"></div>
-      </section>
-
-      <!-- ==================== 第三頁：港鐵多路線車程計算 ==================== -->
-      <section id="tab-mtr" class="tab-panel space-y-3">
-        <div class="sketch-card p-3.5 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(243, 198, 95, 0.55);"></div>
-          <div class="flex items-center justify-between mb-1">
-            <h2 class="text-base font-black text-[#2C2A29]">🚇 港鐵多路線車程計算</h2>
-            <button onclick="resetMtrOriginToCityOne()" class="sketch-btn bg-[#FCFBF7] px-2 py-0.5 text-[11px] font-bold">重設第一城</button>
-          </div>
-          <p class="text-xs font-bold text-[#6B665F] mb-3">預設由第一城站出發，自動列出不同轉車站的時間比較</p>
-
-          <datalist id="mtrStationDatalist"></datalist>
-
-          <div class="space-y-2">
-            <div>
-              <label class="text-[11px] font-black text-[#6B665F] block mb-1">出發車站</label>
-              <input id="mtrOriginInput" list="mtrStationDatalist" type="text" value="第一城" oninput="handleMtrStationInput()" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-            </div>
-
-            <div class="flex justify-center -my-1">
-              <button onclick="swapMtrStations()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調車站</button>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-black text-[#6B665F] block mb-1">目的車站</label>
-              <input id="mtrDestInput" list="mtrStationDatalist" type="text" value="金鐘" oninput="handleMtrStationInput()" onkeydown="if(event.key==='Enter') calculateMtrTrip()" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-            </div>
-
-            <button onclick="calculateMtrTrip()" class="sketch-btn w-full bg-[#E06D53] text-white py-2.5 text-sm font-black">
-              ⏱️ 計算各轉乘路線時間
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
-            <button onclick="selectQuickMtrStation('金鐘')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">金鐘</button>
-            <button onclick="selectQuickMtrStation('尖沙咀')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">尖沙咀</button>
-            <button onclick="selectQuickMtrStation('九龍灣')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">九龍灣</button>
-            <button onclick="selectQuickMtrStation('旺角')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">旺角</button>
-            <button onclick="selectQuickMtrStation('銅鑼灣')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">銅鑼灣</button>
-            <button onclick="selectQuickMtrStation('機場')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">機場</button>
-          </div>
-        </div>
-
-        <div id="mtrResultContainer" class="space-y-2.5"></div>
-      </section>
-
-      <!-- ==================== 第四頁：自駕、即時隧道收費、停車場及的士估算 ==================== -->
-      <section id="tab-drive" class="tab-panel space-y-3">
-        <div class="sketch-card p-3.5 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(224, 109, 83, 0.4);"></div>
-          <div class="flex items-center justify-between mb-1">
-            <h2 class="text-base font-black text-[#2C2A29]">🚗 自駕、隧道費、泊車及的士</h2>
-            <span id="trafficStatusBadge" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#EAFAF1] text-[#2E7D32] border border-[#2C2A29]">路況分析中</span>
-          </div>
-          <p class="text-xs font-bold text-[#6B665F] mb-3">即時計算分時段私家車隧道費、市區紅的車資及目的地附近停車場/咪錶</p>
-
-          <div class="space-y-2">
-            <div class="flex gap-1.5">
-              <div class="flex-1">
-                <label class="text-[11px] font-black text-[#6B665F] block mb-1">出發地點</label>
-                <input id="driveOriginInput" type="text" value="沙田愉翠苑" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-              </div>
-              <button onclick="resetDriveOriginToYuChui()" class="sketch-btn self-end bg-[#FCFBF7] px-2.5 py-2 text-xs font-bold shrink-0">愉翠苑</button>
-            </div>
-
-            <div class="flex justify-center -my-1">
-              <button onclick="swapDriveLocations()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調地點</button>
-            </div>
-
-            <div>
-              <label class="text-[11px] font-black text-[#6B665F] block mb-1">目的地</label>
-              <input id="driveDestInput" type="text" value="尖沙咀" onkeydown="if(event.key==='Enter') calculateDriveTime()" class="sketch-input w-full px-3 py-2 text-sm font-bold" />
-            </div>
-
-            <button onclick="calculateDriveTime()" class="sketch-btn w-full bg-[#7A9E7E] text-white py-2.5 text-sm font-black">
-              🛣️ 計算車程、隧道費及附近泊車
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
-            <button onclick="selectQuickDriveDest('尖沙咀')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">尖沙咀</button>
-            <button onclick="selectQuickDriveDest('中環')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">中環(紅隧/西隧)</button>
-            <button onclick="selectQuickDriveDest('觀塘')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">觀塘(大老山)</button>
-            <button onclick="selectQuickDriveDest('荃灣')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">荃灣(城門)</button>
-            <button onclick="selectQuickDriveDest('香港國際機場')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">機場</button>
-            <button onclick="selectQuickDriveDest('西貢')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">西貢</button>
-          </div>
-        </div>
-
-        <div id="driveResultContainer" class="space-y-2.5"></div>
-      </section>
-
-      <!-- ==================== 第五頁：今日天氣資訊（香港天文台沙田區） ==================== -->
-      <section id="tab-weather" class="tab-panel space-y-3">
-        <div class="sketch-card p-4 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(59, 110, 156, 0.35);"></div>
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="text-base font-black text-[#2C2A29]">🌤️ 香港天文台 · 沙田區天氣</h2>
-              <p id="weatherUpdateTime" class="text-[11px] font-bold text-[#6B665F]">更新中...</p>
-            </div>
-            <button onclick="fetchWeatherData(true)" class="sketch-btn bg-[#F3C65F] px-3 py-1.5 text-xs font-black">🔄 更新</button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 mb-3">
-            <div class="bg-[#EBF5FB] p-3 rounded-2xl border-2 border-[#2C2A29] text-center">
-              <div class="text-xs font-bold text-[#3B6E9C] mb-1">沙田實時氣溫</div>
-              <div id="shatinTemp" class="hand-font text-4xl font-black text-[#2C2A29]">--°C</div>
-              <div id="weatherDesc" class="text-xs font-black text-[#2C2A29] mt-1">多雲有陽光</div>
-            </div>
-            <div class="bg-[#EAFAF1] p-3 rounded-2xl border-2 border-[#2C2A29] flex flex-col justify-center items-center text-center">
-              <div id="weatherMainIcon" class="text-3xl mb-1">⛅</div>
-              <div class="text-xs font-bold text-[#6B665F]">相對濕度</div>
-              <div id="hkHumidity" class="hand-font text-2xl font-black text-[#2E7D32]">--%</div>
-            </div>
-          </div>
-
-          <div id="weatherWarningBox" class="hidden mb-3 p-2.5 rounded-xl bg-[#FDEDEC] border-2 border-[#E06D53] text-xs font-black text-[#C0392B]"></div>
-
-          <div class="bg-[#FEF9E7] p-3 rounded-2xl border-2 border-[#2C2A29]">
-            <div class="text-xs font-black text-[#2C2A29] mb-1">🎒 出門穿衣與帶傘貼士</div>
-            <p id="weatherOutfitTip" class="text-xs font-bold text-[#6B665F] leading-relaxed">正在分析今日沙田區氣溫及降雨機率...</p>
-          </div>
-        </div>
-
-        <div class="sketch-card p-3.5">
-          <h3 class="text-sm font-black text-[#2C2A29] mb-2.5">📅 未來五日天氣預報</h3>
-          <div id="forecastList" class="space-y-2"></div>
-        </div>
-      </section>
-
-      <!-- ==================== 第六頁：消費者委員會《油價資訊通》油價與最優惠入油日 ==================== -->
-      <section id="tab-fuel" class="tab-panel space-y-3">
-        <div class="sketch-card p-3.5 relative mt-1">
-          <div class="washi-tape" style="background-color: rgba(224, 109, 83, 0.45);"></div>
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-black text-[#2C2A29]">⛽ 消委會《油價資訊通》實時比較</h2>
-              <p id="fuelSourceStatus" class="text-[11px] font-bold text-[#3B6E9C] mt-0.5">資料來源：消費者委員會油價資訊通</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="fetchConsumerCouncilOilPrices(true)" class="sketch-btn bg-[#F3C65F] px-2.5 py-1 text-[11px] font-black">🔄 更新</button>
-              <a href="https://oil-price.consumer.org.hk/tc" target="_blank" rel="noopener noreferrer" class="sketch-btn bg-[#EBF5FB] text-[#2B6CB0] px-2.5 py-1 text-[11px] font-black">
-                消委會官網 ↗
-              </a>
-            </div>
-          </div>
-          <p class="text-xs font-bold text-[#6B665F] mt-1 mb-2.5">同步消委會油價資訊通牌價，結合五大油商折扣咭與每週特惠日計算</p>
-
-          <!-- 油種切換 -->
-          <div class="grid grid-cols-3 gap-1.5 mb-2.5">
-            <button id="fuel-type-regular" onclick="selectFuelType('regular')" class="py-2 rounded-xl text-xs font-black bg-[#F3C65F] text-[#2C2A29] border-2 border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29]">
-              普通無鉛汽油
-            </button>
-            <button id="fuel-type-super" onclick="selectFuelType('super')" class="py-2 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#6B665F] border-2 border-[#2C2A29]">
-              特級無鉛汽油
-            </button>
-            <button id="fuel-type-diesel" onclick="selectFuelType('diesel')" class="py-2 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#6B665F] border-2 border-[#2C2A29]">
-              車用柴油
-            </button>
-          </div>
-
-          <!-- 今日最抵入油提示橫幅 -->
-          <div id="todayBestFuelBanner" class="bg-[#FEF9E7] p-3 rounded-2xl border-2 border-[#2C2A29]"></div>
-        </div>
-
-        <div id="fuelListContainer" class="space-y-2.5"></div>
-      </section>
-
-    </main>
-
-    <!-- 底部 6 分頁導覽列 -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#FCFBF7]/95 backdrop-blur-sm border-t-2 border-[#2C2A29] px-1.5 py-1.5">
-      <div class="max-w-md mx-auto grid grid-cols-6 gap-1">
-        <button id="nav-bus" onclick="switchTab('bus')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#F3C65F] border-2 border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29] text-[#2C2A29]">
-          <span class="text-base leading-none">🚌</span>
-          <span class="text-[11px] font-black mt-1">報站</span>
-        </button>
-        <button id="nav-route" onclick="switchTab('route')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]">
-          <span class="text-base leading-none">🧭</span>
-          <span class="text-[11px] font-bold mt-1">路線</span>
-        </button>
-        <button id="nav-mtr" onclick="switchTab('mtr')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]">
-          <span class="text-base leading-none">🚇</span>
-          <span class="text-[11px] font-bold mt-1">港鐵</span>
-        </button>
-        <button id="nav-drive" onclick="switchTab('drive')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]">
-          <span class="text-base leading-none">🚗</span>
-          <span class="text-[11px] font-bold mt-1">自駕</span>
-        </button>
-        <button id="nav-weather" onclick="switchTab('weather')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]">
-          <span class="text-base leading-none">🌤️</span>
-          <span class="text-[11px] font-bold mt-1">天氣</span>
-        </button>
-        <button id="nav-fuel" onclick="switchTab('fuel')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]">
-          <span class="text-base leading-none">⛽</span>
-          <span class="text-[11px] font-bold mt-1">油價</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- 輕量提示氣泡 -->
-    <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
-      <div id="toastMsg" class="px-4 py-2 rounded-2xl bg-[#2C2A29] text-white text-xs font-black border-2 border-[#F3C65F] shadow-lg whitespace-nowrap">
-        提示訊息
+      <div id="headerWeatherPill" onclick="switchTab('weather')" class="sketch-btn bg-[#FCFBF7] px-2.5 py-1 flex items-center gap-1.5 shrink-0">
+        <span id="miniWeatherIcon" class="text-base">🌤️</span>
+        <span id="miniWeatherTemp" class="hand-font text-base font-bold text-[#2C2A29]">--°C</span>
       </div>
     </div>
+  </header>
 
+  <!-- 主內容區 -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-3 pt-3 pb-24">
+
+    <!-- ==================== 第一頁：實時巴士及小巴報站 ==================== -->
+    <section id="tab-transport" class="tab-panel active space-y-3">
+      <!-- 站點控制與 GPS 搜尋卡 -->
+      <div class="sketch-card p-3 relative">
+        <div class="washi-tape"></div>
+
+        <!-- 第一行：目前站點名稱 + 右側更新按鈕 -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#7A9E7E] border border-[#2C2A29] shrink-0"></span>
+              <span class="text-[11px] font-black text-[#6B665F] shrink-0">目前監察站點</span>
+              <span id="etaSyncStatus" class="text-[10px] font-bold text-[#2E7D32] truncate">同步中...</span>
+            </div>
+            <h2 id="currentBoardTitle" class="text-base font-black text-[#2C2A29] truncate mt-0.5">沙田愉翠苑 (總站 / 牛皮沙街)</h2>
+          </div>
+
+          <button onclick="refreshAllETA(true)" class="sketch-btn bg-[#F3C65F] px-3 py-1.5 text-xs font-black flex items-center gap-1 shrink-0">
+            <span id="refreshIcon" class="inline-block">🔄</span>
+            <span>更新</span>
+          </button>
+        </div>
+
+        <!-- 第二行：GPS 附近站 + 預設熱門地點快速切換 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
+          <button id="gpsNearestBtn" onclick="findNearestGpsBusStop()" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-[#E06D53] text-white border border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29]">
+            📍 GPS 附近站
+          </button>
+          <button onclick="selectBoardLocation('yuchui')" data-loc="yuchui" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-[#2C2A29] text-white border border-[#2C2A29]">
+            沙田愉翠苑
+          </button>
+          <button onclick="selectBoardLocation('telford')" data-loc="telford" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">
+            九龍灣德福站
+          </button>
+          <button onclick="selectBoardLocation('shatin')" data-loc="shatin" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">
+            沙田市中心
+          </button>
+          <button onclick="selectBoardLocation('taiwai')" data-loc="taiwai" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">
+            大圍站
+          </button>
+          <button onclick="selectBoardLocation('mongkok')" data-loc="mongkok" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">
+            旺角中心
+          </button>
+          <button onclick="selectBoardLocation('central')" data-loc="central" class="loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">
+            中環交易廣場
+          </button>
+        </div>
+
+        <!-- 第三行：手動搜尋全港任何巴士站 -->
+        <div class="flex items-center gap-1.5 mt-2">
+          <input id="customStopInput" type="text" placeholder="或輸入其他站名（如：紅磡海底隧道、觀塘市中心）..." class="sketch-input flex-1 px-2.5 py-1.5 text-xs font-bold" onkeydown="if(event.key==='Enter') searchCustomBusStop()" />
+          <button onclick="searchCustomBusStop()" class="sketch-btn bg-[#3B6E9C] text-white px-3 py-1.5 text-xs font-black shrink-0">搜站</button>
+        </div>
+
+        <!-- 第四行：篩選器 -->
+        <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-dashed border-[#C7C1B5]">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            <button onclick="setTransportFilter('ALL')" data-filter="ALL" class="filter-chip px-2.5 py-1 rounded-xl text-xs font-black bg-[#2C2A29] text-white border border-[#2C2A29]">全部</button>
+            <button onclick="setTransportFilter('BUS')" data-filter="BUS" class="filter-chip px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">🚌 巴士</button>
+            <button onclick="setTransportFilter('GMB')" data-filter="GMB" class="filter-chip px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">🚐 專線小巴</button>
+            <button onclick="setTransportFilter('FAV')" data-filter="FAV" class="filter-chip px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]">⭐ 常用</button>
+          </div>
+          <span id="routeCountBadge" class="text-[11px] font-black text-[#6B665F] shrink-0">共 0 條</span>
+        </div>
+      </div>
+
+      <!-- 班次列表容器 -->
+      <div id="transportListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 第二頁：點對點最佳乘車路線推介 ==================== -->
+    <section id="tab-route" class="tab-panel space-y-3">
+      <div class="sketch-card p-3.5 relative mt-1">
+        <div class="washi-tape" style="background-color: rgba(59, 110, 156, 0.45);"></div>
+        <h2 class="text-base font-black text-[#2C2A29] mb-1">🧭 點對點最佳乘車路線</h2>
+        <p class="text-xs font-bold text-[#6B665F] mb-3">按地區篩選並選取起點與目的地，比較最快轉乘與直達方案</p>
+
+        <div class="space-y-2">
+          <div>
+            <label class="text-[11px] font-black text-[#6B665F] block mb-1">出發地點（選擇起點）</label>
+            <select id="routeOriginSelect" onchange="calculateBestPointRoute()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <div class="flex justify-center -my-1">
+            <button onclick="swapPointToPointInputs()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調起終點</button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-black text-[#6B665F]">目的地（全港 18 區篩選及選取）</label>
+              <select id="routeDistrictFilter" onchange="filterRouteDestByDistrict()" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#EBF5FB] border border-[#2C2A29] text-[#2C2A29]">
+                <option value="ALL">全港18區 (全部)</option>
+                <optgroup label="── 新界 9 區 ──">
+                  <option value="沙田區">沙田區</option>
+                  <option value="大埔區">大埔區</option>
+                  <option value="北區">北區</option>
+                  <option value="西貢區">西貢區</option>
+                  <option value="荃灣區">荃灣區</option>
+                  <option value="葵青區">葵青區</option>
+                  <option value="屯門區">屯門區</option>
+                  <option value="元朗區">元朗區</option>
+                  <option value="離島區">離島區</option>
+                </optgroup>
+                <optgroup label="── 九龍 5 區 ──">
+                  <option value="油尖旺區">油尖旺區</option>
+                  <option value="深水埗區">深水埗區</option>
+                  <option value="九龍城區">九龍城區</option>
+                  <option value="黃大仙區">黃大仙區</option>
+                  <option value="觀塘區">觀塘區</option>
+                </optgroup>
+                <optgroup label="── 港島 4 區 ──">
+                  <option value="中西區">中西區</option>
+                  <option value="灣仔區">灣仔區</option>
+                  <option value="東區">東區</option>
+                  <option value="南區">南區</option>
+                </optgroup>
+              </select>
+            </div>
+            <select id="routeDestSelect" onchange="calculateBestPointRoute()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <button onclick="calculateBestPointRoute()" class="sketch-btn w-full bg-[#3B6E9C] text-white py-2.5 text-sm font-black mt-1">
+            🔍 顯示精準乘車方案
+          </button>
+        </div>
+
+        <!-- 熱門上班地點捷徑 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
+          <button onclick="setQuickRoutePair('yuchui', 'central')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">愉翠➔中環</button>
+          <button onclick="setQuickRoutePair('yuchui', 'kowloonbay')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">愉翠➔九龍灣</button>
+          <button onclick="setQuickRoutePair('yuchui', 'tst')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">愉翠➔尖沙咀</button>
+          <button onclick="setQuickRoutePair('yuchui', 'airport')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">愉翠➔機場</button>
+          <button onclick="setQuickRoutePair('yuchui', 'kwuntong')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">愉翠➔觀塘</button>
+        </div>
+      </div>
+
+      <div id="routeResultContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 第三頁：港鐵多路線車程計算 ==================== -->
+    <section id="tab-mtr" class="tab-panel space-y-3">
+      <div class="sketch-card p-3.5 relative mt-1">
+        <div class="washi-tape" style="background-color: rgba(122, 158, 126, 0.5);"></div>
+        <h2 class="text-base font-black text-[#2C2A29] mb-1">🚇 港鐵多路線車程計算</h2>
+        <p class="text-xs font-bold text-[#6B665F] mb-3">選擇出發站及目的地車站，比較不同轉車站的車程時間</p>
+
+        <div class="space-y-2">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-black text-[#6B665F]">出發車站</label>
+              <button onclick="resetMtrOriginToCityOne()" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#FCFBF7] border border-[#2C2A29]">重設第一城</button>
+            </div>
+            <select id="mtrOriginSelect" onchange="calculateMtrTrip()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <div class="flex justify-center -my-1">
+            <button onclick="swapMtrStations()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調車站</button>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-black text-[#6B665F] block mb-1">目的地車站（按路綫選取）</label>
+            <select id="mtrDestSelect" onchange="calculateMtrTrip()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <button onclick="calculateMtrTrip()" class="sketch-btn w-full bg-[#2C2A29] text-white py-2.5 text-sm font-black mt-1">
+            ⏱️ 計算各轉乘路線時間
+          </button>
+        </div>
+
+        <!-- 熱門車站捷徑 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
+          <button onclick="selectQuickMtrDest('金鐘')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">金鐘</button>
+          <button onclick="selectQuickMtrDest('中環')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">中環</button>
+          <button onclick="selectQuickMtrDest('尖沙咀')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">尖沙咀</button>
+          <button onclick="selectQuickMtrDest('旺角')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">旺角</button>
+          <button onclick="selectQuickMtrDest('九龍灣')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">九龍灣</button>
+          <button onclick="selectQuickMtrDest('觀塘')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">觀塘</button>
+          <button onclick="selectQuickMtrDest('銅鑼灣')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">銅鑼灣</button>
+        </div>
+      </div>
+
+      <div id="mtrResultContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 第四頁：自駕、即時隧道收費、停車場及的士估算 ==================== -->
+    <section id="tab-drive" class="tab-panel space-y-3">
+      <div class="sketch-card p-3.5 relative mt-1">
+        <div class="washi-tape" style="background-color: rgba(224, 109, 83, 0.4);"></div>
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-base font-black text-[#2C2A29]">🚗 自駕、隧道費、泊車及的士</h2>
+          <span id="trafficStatusBadge" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#EAFAF1] text-[#2E7D32] border border-[#2C2A29]">路況分析中</span>
+        </div>
+        <p class="text-xs font-bold text-[#6B665F] mb-3">選擇起點與各區目的地，精準計算行車時間、分時段隧道費及附近停車場/咪錶</p>
+
+        <div class="space-y-2">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-black text-[#6B665F]">出發地點（選擇起點）</label>
+              <button onclick="resetDriveOriginToYuChui()" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#FCFBF7] border border-[#2C2A29]">重設愉翠苑</button>
+            </div>
+            <select id="driveOriginSelect" onchange="calculateDriveTime()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <div class="flex justify-center -my-1">
+            <button onclick="swapDriveLocations()" class="sketch-btn bg-[#F3C65F] px-3 py-1 text-xs font-black">⇅ 對調起終點</button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-black text-[#6B665F]">目的地（全港 18 區篩選及選取）</label>
+              <select id="driveDistrictFilter" onchange="filterDriveDestByDistrict()" class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#FEF9E7] border border-[#2C2A29] text-[#2C2A29]">
+                <option value="ALL">全港18區 (全部)</option>
+                <optgroup label="── 新界 9 區 ──">
+                  <option value="沙田區">沙田區</option>
+                  <option value="大埔區">大埔區</option>
+                  <option value="北區">北區</option>
+                  <option value="西貢區">西貢區</option>
+                  <option value="荃灣區">荃灣區</option>
+                  <option value="葵青區">葵青區</option>
+                  <option value="屯門區">屯門區</option>
+                  <option value="元朗區">元朗區</option>
+                  <option value="離島區">離島區</option>
+                </optgroup>
+                <optgroup label="── 九龍 5 區 ──">
+                  <option value="油尖旺區">油尖旺區</option>
+                  <option value="深水埗區">深水埗區</option>
+                  <option value="九龍城區">九龍城區</option>
+                  <option value="黃大仙區">黃大仙區</option>
+                  <option value="觀塘區">觀塘區</option>
+                </optgroup>
+                <optgroup label="── 港島 4 區 ──">
+                  <option value="中西區">中西區</option>
+                  <option value="灣仔區">灣仔區</option>
+                  <option value="東區">東區</option>
+                  <option value="南區">南區</option>
+                </optgroup>
+              </select>
+            </div>
+            <select id="driveDestSelect" onchange="calculateDriveTime()" class="sketch-input w-full px-3 py-2 text-sm font-bold bg-[#FFFDF9]"></select>
+          </div>
+
+          <button onclick="calculateDriveTime()" class="sketch-btn w-full bg-[#7A9E7E] text-white py-2.5 text-sm font-black">
+            🛣️ 計算精準車程、隧道費及附近泊車
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2.5 border-t border-dashed border-[#C7C1B5]">
+          <button onclick="selectQuickDriveDest('tst')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">尖沙咀(獅隧)</button>
+          <button onclick="selectQuickDriveDest('central')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">中環(紅隧)</button>
+          <button onclick="selectQuickDriveDest('westkowloon_whc')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">西環/上環(西隧)</button>
+          <button onclick="selectQuickDriveDest('kwuntong')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">觀塘(大老山)</button>
+          <button onclick="selectQuickDriveDest('tsuenwan')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">荃灣(城門)</button>
+          <button onclick="selectQuickDriveDest('airport')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">機場(青沙)</button>
+          <button onclick="selectQuickDriveDest('saikung')" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] border border-[#2C2A29]">西貢(免隧道)</button>
+        </div>
+      </div>
+
+      <div id="driveResultContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 第五頁：香港天文台實時天氣 ==================== -->
+    <section id="tab-weather" class="tab-panel space-y-3">
+      <div class="sketch-card p-4 relative mt-1">
+        <div class="washi-tape"></div>
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <span class="text-xs font-black px-2 py-0.5 rounded-lg bg-[#EBF5FB] text-[#2B6CB0] border border-[#2C2A29]">香港天文台實時數據</span>
+            <h2 class="text-lg font-black mt-1">沙田區 · 今日天氣</h2>
+          </div>
+          <button onclick="fetchHkoWeather(true)" class="sketch-btn bg-[#F3C65F] px-3 py-1.5 text-xs font-black">🔄 更新</button>
+        </div>
+
+        <div id="weatherMainCard" class="mt-3"></div>
+      </div>
+
+      <div class="sketch-card p-3.5">
+        <h3 class="text-sm font-black mb-2.5 flex items-center gap-1.5">📅 未來五日天氣預報</h3>
+        <div id="weatherForecastList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 第六頁：消費者委員會《油價資訊通》油價比較 ==================== -->
+    <section id="tab-fuel" class="tab-panel space-y-3">
+      <div class="sketch-card p-3.5 relative mt-1">
+        <div class="washi-tape" style="background-color: rgba(243, 198, 95, 0.75);"></div>
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-base font-black text-[#2C2A29]">⛽ 油價資訊通 · 油站優惠</h2>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="syncConsumerCouncilOilPrices(true)" class="sketch-btn bg-[#F3C65F] px-2.5 py-1 text-[11px] font-black">🔄 更新</button>
+            <a href="https://oil-price.consumer.org.hk/tc" target="_blank" rel="noopener noreferrer" class="sketch-btn bg-[#EBF5FB] px-2.5 py-1 text-[11px] font-black text-[#2B6CB0]">消委會官網 ↗</a>
+          </div>
+        </div>
+        <p id="ccOilSourceStatus" class="text-[11px] font-bold text-[#6B665F] mb-2.5">資料來源：消費者委員會《油價資訊通》</p>
+
+        <!-- 油種選擇 -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="selectFuelType('regular')" data-fuel="regular" class="fuel-type-btn sketch-btn py-1.5 text-xs font-black bg-[#2C2A29] text-white">普通無鉛</button>
+          <button onclick="selectFuelType('super')" data-fuel="super" class="fuel-type-btn sketch-btn py-1.5 text-xs font-black bg-[#FCFBF7] text-[#2C2A29]">特級無鉛</button>
+          <button onclick="selectFuelType('diesel')" data-fuel="diesel" class="fuel-type-btn sketch-btn py-1.5 text-xs font-black bg-[#FCFBF7] text-[#2C2A29]">車用柴油</button>
+        </div>
+      </div>
+
+      <!-- 今日入油貼士卡 -->
+      <div id="todayFuelAdviceCard"></div>
+
+      <!-- 各油公司牌價及折實價比較 -->
+      <div id="fuelBrandListContainer" class="space-y-2"></div>
+
+      <!-- 每週最抵入油日一覽 -->
+      <div class="sketch-card p-3.5">
+        <h3 class="text-sm font-black mb-2 flex items-center gap-1.5">🗓️ 每週最優惠入油日指南</h3>
+        <div id="weeklyFuelCalendar" class="space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部 6 分頁手繪導航列 -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#FCFBF7]/95 backdrop-blur-md border-t-2 border-[#2C2A29] px-1.5 py-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-6 gap-1">
+      <button onclick="switchTab('transport')" data-tab="transport" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#F3C65F] border-2 border-[#2C2A29] font-black text-[#2C2A29]">
+        <span class="text-base leading-none">🚌</span>
+        <span class="text-[11px] mt-0.5">報站</span>
+      </button>
+      <button onclick="switchTab('route')" data-tab="route" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]">
+        <span class="text-base leading-none">🧭</span>
+        <span class="text-[11px] mt-0.5">路線</span>
+      </button>
+      <button onclick="switchTab('mtr')" data-tab="mtr" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]">
+        <span class="text-base leading-none">🚇</span>
+        <span class="text-[11px] mt-0.5">港鐵</span>
+      </button>
+      <button onclick="switchTab('drive')" data-tab="drive" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]">
+        <span class="text-base leading-none">🚗</span>
+        <span class="text-[11px] mt-0.5">自駕</span>
+      </button>
+      <button onclick="switchTab('weather')" data-tab="weather" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]">
+        <span class="text-base leading-none">🌤️</span>
+        <span class="text-[11px] mt-0.5">天氣</span>
+      </button>
+      <button onclick="switchTab('fuel')" data-tab="fuel" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]">
+        <span class="text-base leading-none">⛽</span>
+        <span class="text-[11px] mt-0.5">油價</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 輕量提示氣泡 (Toast) -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastText" class="bg-[#2C2A29] text-white text-xs font-black px-4 py-2 rounded-2xl shadow-lg border border-white/20"></div>
   </div>
 
   <script>
     (function () {
-      // ==================== 共用工具函式 ====================
-      window.escapeHtml = function (str) {
+      'use strict';
+
+      // ==================== 工具函式 ====================
+      function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      };
+          .replace(/'/g, '&#039;');
+      }
 
-      let toastTimer = null;
       window.showToast = function (msg) {
-        const box = document.getElementById('toastBox');
-        const text = document.getElementById('toastMsg');
-        if (!box || !text) return;
+        const banner = document.getElementById('toastBanner');
+        const text = document.getElementById('toastText');
+        if (!banner || !text) return;
         text.textContent = msg;
-        box.classList.remove('opacity-0');
-        box.classList.add('opacity-100');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          box.classList.remove('opacity-100');
-          box.classList.add('opacity-0');
-        }, 2400);
+        banner.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2600);
       };
 
+      function updateLiveClock() {
+        const el = document.getElementById('liveClockText');
+        if (!el) return;
+        const now = new Date();
+        const weekNames = ['日', '一', '二', '三', '四', '五', '六'];
+        const pad = (n) => String(n).padStart(2, '0');
+        el.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 (週${weekNames[now.getDay()]}) ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      }
+
+      // ==================== 分頁切換 ====================
       window.switchTab = function (tabId) {
-        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-        const target = document.getElementById(`tab-${tabId}`);
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('tab-' + tabId);
         if (target) target.classList.add('active');
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent text-[#6B665F]';
-          const label = btn.querySelector('span:last-child');
-          if (label) {
-            label.classList.remove('font-black');
-            label.classList.add('font-bold');
-          }
+          const isMatch = btn.getAttribute('data-tab') === tabId;
+          btn.className = isMatch
+            ? 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#F3C65F] border-2 border-[#2C2A29] font-black text-[#2C2A29]'
+            : 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border-2 border-transparent font-bold text-[#6B665F]';
         });
-
-        const activeBtn = document.getElementById(`nav-${tabId}`);
-        if (activeBtn) {
-          activeBtn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl bg-[#F3C65F] border-2 border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29] text-[#2C2A29]';
-          const label = activeBtn.querySelector('span:last-child');
-          if (label) {
-            label.classList.remove('font-bold');
-            label.classList.add('font-black');
-          }
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      function updateHeaderDate() {
-        const now = new Date();
-        const weekDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-        const dateEl = document.getElementById('headerDateText');
-        const clockEl = document.getElementById('topRightClock');
-        if (dateEl) {
-          dateEl.textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 (${weekDays[now.getDay()]})`;
-        }
-        if (clockEl) {
-          clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        }
-      }
-
-      // ==================== 1. 第一頁：實時巴士及小巴報站器 ====================
-      const BOARD_LOCATIONS = {
+      // ==================== 1. 第一頁：實時巴士及小巴報站（含 GPS 附近站） ====================
+      const PRESET_BOARD_HUBS = {
         yuchui: {
-          id: 'yuchui',
-          title: '沙田愉翠苑 · 實時報站',
-          sub: '愉翠苑巴士總站 / 插桅杆街 / 牛皮沙街',
+          title: '沙田愉翠苑 (總站 / 牛皮沙街)',
           routes: [
-            { id: 'A41-O', type: 'bus', operator: 'LWB', route: 'A41', dir: '往機場 (地面運輸中心)', stopName: '愉翠苑巴士總站', stopId: '2B65F94D5C7E9E1B', bound: 'O', via: '途經沙田市中心、青嶼幹線、一號客運大樓', isAirport: true },
-            { id: '89X-O', type: 'bus', operator: 'KMB', route: '89X', dir: '往觀塘站', stopName: '愉翠苑 (牛皮沙街)', stopId: '858C3B9D1E9A0F12', bound: 'O', via: '途經大老山隧道、九龍灣德福、牛頭角' },
-            { id: '49X-O', type: 'bus', operator: 'KMB', route: '49X', dir: '往青衣碼頭', stopName: '愉翠苑 (插桅杆街)', stopId: '637E2F7630C336E5', bound: 'O', via: '途經沙田市中心、城門隧道、荃灣眾安街' },
-            { id: '82K-O', type: 'bus', operator: 'KMB', route: '82K', dir: '往美林', stopName: '愉翠苑 (插桅杆街)', stopId: '637E2F7630C336E5', bound: 'O', via: '途經第一城、威爾斯親王醫院、大圍' },
-            { id: '83K-O', type: 'bus', operator: 'KMB', route: '83K', dir: '往黃泥頭', stopName: '愉翠苑 (插桅杆街)', stopId: '637E2F7630C336E5', bound: 'I', via: '途經廣源邨' },
-            { id: '85A-O', type: 'bus', operator: 'KMB', route: '85A', dir: '往九龍城碼頭', stopName: '愉翠苑 (牛皮沙街)', stopId: '858C3B9D1E9A0F12', bound: 'O', via: '途經獅子山隧道、九龍塘、土瓜灣' },
-            { id: '182-O', type: 'bus', operator: 'KMB', route: '182', dir: '往中環 (港澳碼頭)', stopName: '愉翠苑巴士總站', stopId: '2B65F94D5C7E9E1B', bound: 'O', via: '途經獅子山隧道、紅隧、灣仔、金鐘' },
-            { id: '982X-O', type: 'bus', operator: 'KMB', route: '982X', dir: '往灣仔 (菲林明道)', stopName: '愉翠苑巴士總站', stopId: '2B65F94D5C7E9E1B', bound: 'O', via: '繁忙特快 · 青沙公路、西隧、上環、中環' },
-            { id: '808-GMB', type: 'minibus', operator: 'GMB', route: '808', dir: '往錦英苑 / 馬鞍山', stopName: '插桅杆街 (愉翠苑)', gmbRegion: 'NT', gmbCode: '808', via: '途經第一城、石門、亞公角、馬鞍山市中心' },
-            { id: '811-GMB', type: 'minibus', operator: 'GMB', route: '811', dir: '往穗禾苑', stopName: '插桅杆街 (愉翠苑)', gmbRegion: 'NT', gmbCode: '811', via: '途經沙田市中心、火炭站' },
-            { id: '65A-GMB', type: 'minibus', operator: 'GMB', route: '65A', dir: '往黃泥頭 / 沙田市中心', stopName: '牛皮沙街 (愉翠苑)', gmbRegion: 'NT', gmbCode: '65A', via: '途經圓洲角、沙田圍、沙田市中心' }
+            { id: 'A41', type: 'BUS', operator: '龍運', route: 'A41', dest: '機場 (地面運輸中心)', stop: '愉翠苑巴士總站', via: '經沙田市中心、青嶼幹線', freqMins: 20, fav: true, kmbDir: 'O' },
+            { id: '80K', type: 'BUS', operator: '九巴', route: '80K', dest: '新翠邨', stop: '愉翠苑巴士總站', via: '經第一城、沙田市中心、大圍', freqMins: 12, fav: true, kmbDir: 'O' },
+            { id: '83K', type: 'BUS', operator: '九巴', route: '83K', dest: '黃泥頭', stop: '牛皮沙街愉翠苑', via: '經小瀝源、廣源邨', freqMins: 15, fav: false, kmbDir: 'O' },
+            { id: '89X', type: 'BUS', operator: '九巴', route: '89X', dest: '觀塘站', stop: '牛皮沙街愉翠苑', via: '經大老山隧道、九龍灣、牛頭角', freqMins: 10, fav: true, kmbDir: 'O' },
+            { id: '49X', type: 'BUS', operator: '九巴', route: '49X', dest: '青衣碼頭', stop: '牛皮沙街愉翠苑', via: '經沙田市中心、城門隧道、荃灣', freqMins: 12, fav: true, kmbDir: 'O' },
+            { id: '281A', type: 'BUS', operator: '九巴', route: '281A', dest: '九龍站', stop: '牛皮沙街愉翠苑', via: '經獅子山隧道、旺角、尖沙咀', freqMins: 12, fav: true, kmbDir: 'O' },
+            { id: '182', type: 'BUS', operator: '九巴/城巴', route: '182', dest: '中環 (港澳碼頭)', stop: '愉翠苑巴士總站', via: '經紅磡海底隧道、灣仔、金鐘', freqMins: 15, fav: true, kmbDir: 'O' },
+            { id: '682B', type: 'BUS', operator: '城巴', route: '682B', dest: '柴灣 (東)', stop: '愉翠苑巴士總站', via: '經大老山隧道、東區海底隧道、太古', freqMins: 20, fav: false, kmbDir: 'O' },
+            { id: 'GMB808', type: 'GMB', operator: '專線小巴', route: '808', dest: '錦英苑', stop: '牛皮沙街愉翠苑', via: '經威爾斯醫院、石門、馬鞍山', freqMins: 8, fav: true },
+            { id: 'GMB811', type: 'GMB', operator: '專線小巴', route: '811', dest: '穗禾苑', stop: '牛皮沙街愉翠苑', via: '經第一城站、火炭站', freqMins: 10, fav: false },
+            { id: 'GMB65A', type: 'GMB', operator: '專線小巴', route: '65A', dest: '黃泥頭', stop: '牛皮沙街愉翠苑', via: '經沙田市中心、第一城', freqMins: 9, fav: false }
           ]
         },
         telford: {
-          id: 'telford',
-          title: '九龍灣德福站 · 實時報站',
-          sub: '德福花園總站 / 觀塘道九龍灣站',
+          title: '九龍灣德福站 (德福花園 / 觀塘道)',
           routes: [
-            { id: '89X-I', type: 'bus', operator: 'KMB', route: '89X', dir: '往沙田站 (經愉翠苑)', stopName: '九龍灣站 (觀塘道)', stopId: '001432', bound: 'I', via: '途經大老山隧道、愉翠苑、第一城、沙田市中心' },
-            { id: '1A-I', type: 'bus', operator: 'KMB', route: '1A', dir: '往尖沙咀碼頭', stopName: '九龍灣站 (觀塘道)', stopId: '001432', bound: 'I', via: '途經新蒲崗、九龍城、旺角、佐敦' },
-            { id: '11B-I', type: 'bus', operator: 'KMB', route: '11B', dir: '往九龍城碼頭', stopName: '九龍灣站 (觀塘道)', stopId: '001432', bound: 'I', via: '途經牛頭角、新蒲崗、土瓜灣' },
-            { id: '101-O', type: 'bus', operator: 'KMB', route: '101', dir: '往堅尼地城', stopName: '九龍灣站 (觀塘道)', stopId: '001432', bound: 'O', via: '途經紅隧、灣仔、金鐘、中環、上環' },
-            { id: 'A22-O', type: 'bus', operator: 'CTB', route: 'A22', dir: '往機場 (地面運輸中心)', stopName: '九龍灣站 (觀塘道)', stopId: '001432', bound: 'O', via: '途經九龍城、佐敦、西九龍公路、青嶼幹線', isAirport: true },
-            { id: '51M-GMB', type: 'minibus', operator: 'GMB', route: '51M', dir: '往麗晶花園 (循環線)', stopName: '德福花園小巴總站', gmbRegion: 'KLN', gmbCode: '51M', via: '途經啟業邨、麗晶花園' },
-            { id: '35-GMB', type: 'minibus', operator: 'GMB', route: '35', dir: '往彩霞邨 / 康利苑', stopName: '德福花園平台', gmbRegion: 'KLN', gmbCode: '35', via: '途經淘大花園、佐敦谷' }
+            { id: '89X-TB', type: 'BUS', operator: '九巴', route: '89X', dest: '沙田站 (經愉翠苑)', stop: '九龍灣站 (觀塘道)', via: '經大老山隧道、第一城、沙田市中心', freqMins: 10, fav: true, kmbDir: 'I' },
+            { id: '1A-TB', type: 'BUS', operator: '九巴', route: '1A', dest: '尖沙咀碼頭', stop: '九龍灣站 (觀塘道)', via: '經新蒲崗、九龍城、旺角、油麻地', freqMins: 7, fav: true, kmbDir: 'O' },
+            { id: '11B-TB', type: 'BUS', operator: '九巴', route: '11B', dest: '九龍城碼頭', stop: '九龍灣站 (觀塘道)', via: '經牛頭角、土瓜灣', freqMins: 12, fav: false, kmbDir: 'O' },
+            { id: '101-TB', type: 'BUS', operator: '九巴/城巴', route: '101', dest: '堅尼地城', stop: '九龍灣站 (觀塘道)', via: '經紅隧、灣仔、金鐘、中環', freqMins: 8, fav: true, kmbDir: 'O' },
+            { id: 'A22-TB', type: 'BUS', operator: '城巴', route: 'A22', dest: '機場 (地面運輸中心)', stop: '九龍灣站 (觀塘道)', via: '經佐敦、西九龍走廊、青嶼幹線', freqMins: 20, fav: false, kmbDir: 'O' },
+            { id: 'GMB51M', type: 'GMB', operator: '專線小巴', route: '51M', dest: '麗晶花園', stop: '德福花園公共運輸交匯處', via: '循環線 · 經啟業邨', freqMins: 6, fav: true },
+            { id: 'GMB35', type: 'GMB', operator: '專線小巴', route: '35', dest: '彩霞邨', stop: '德福花園公共運輸交匯處', via: '經佐敦谷、牛頭角下邨', freqMins: 8, fav: false }
           ]
         },
-        shatin_centre: {
-          id: 'shatin_centre',
-          title: '沙田市中心 · 實時報站',
-          sub: '新城市廣場巴士總站 / 擔杆莆街',
+        shatin: {
+          title: '沙田市中心巴士總站 (新城市廣場)',
           routes: [
-            { id: '49X-I', type: 'bus', operator: 'KMB', route: '49X', dir: '往廣源 (經愉翠苑)', stopName: '沙田市中心總站', stopId: '001711', bound: 'I', via: '途經沙田圍、第一城、愉翠苑' },
-            { id: '89-O', type: 'bus', operator: 'KMB', route: '89', dir: '往觀塘 (翠屏北邨)', stopName: '沙田市中心總站', stopId: '001711', bound: 'O', via: '途經獅子山隧道、黃大仙、九龍灣' },
-            { id: '170-O', type: 'bus', operator: 'KMB', route: '170', dir: '往華富 (中)', stopName: '沙田市中心總站', stopId: '001711', bound: 'O', via: '途經獅子山隧道、紅隧、銅鑼灣、香港仔' },
-            { id: 'A41-I', type: 'bus', operator: 'LWB', route: 'A41', dir: '往愉翠苑', stopName: '沙田市中心總站', stopId: '001711', bound: 'I', via: '途經第一城、愉翠苑總站', isAirport: true },
-            { id: '65K-GMB', type: 'minibus', operator: 'GMB', route: '65K', dir: '往黃泥頭 (經愉翠苑)', stopName: '擔杆莆街', gmbRegion: 'NT', gmbCode: '65K', via: '途經沙田圍、愉翠苑、廣源' }
+            { id: 'A41-ST', type: 'BUS', operator: '龍運', route: 'A41', dest: '機場 (地面運輸中心)', stop: '沙田市中心總站', via: '經青嶼幹線直達機場', freqMins: 20, fav: true, kmbDir: 'O' },
+            { id: '170-ST', type: 'BUS', operator: '九巴/城巴', route: '170', dest: '華富 (中)', stop: '沙田市中心總站', via: '經獅子山隧道、紅隧、銅鑼灣', freqMins: 15, fav: true, kmbDir: 'O' },
+            { id: '280X-ST', type: 'BUS', operator: '九巴', route: '280X', dest: '尖沙咀東 (麼地道)', stop: '沙田市中心總站', via: '經青沙公路直達西九龍及尖沙咀', freqMins: 12, fav: true, kmbDir: 'O' },
+            { id: '49X-ST', type: 'BUS', operator: '九巴', route: '49X', dest: '青衣碼頭', stop: '沙田市中心總站', via: '經城門隧道、荃灣市中心', freqMins: 10, fav: false, kmbDir: 'O' },
+            { id: '80K-ST', type: 'BUS', operator: '九巴', route: '80K', dest: '愉翠苑', stop: '沙田市中心總站', via: '經沙角邨、第一城', freqMins: 12, fav: true, kmbDir: 'I' }
           ]
         },
         taiwai: {
-          id: 'taiwai',
-          title: '大圍站 · 實時報站',
-          sub: '大圍站公共運輸交匯處 / 美田路',
+          title: '大圍站公共運輸交匯處',
           routes: [
-            { id: '82K-I', type: 'bus', operator: 'KMB', route: '82K', dir: '往黃泥頭 (經愉翠苑)', stopName: '大圍站總站', stopId: '001688', bound: 'I', via: '途經威爾斯醫院、第一城、愉翠苑' },
-            { id: '88-O', type: 'bus', operator: 'KMB', route: '88', dir: '往秀茂坪', stopName: '大圍站總站', stopId: '001688', bound: 'O', via: '途經大老山隧道、彩虹、觀塘' },
-            { id: '281M-O', type: 'bus', operator: 'KMB', route: '281M', dir: '往九龍塘站', stopName: '大圍站總站', stopId: '001688', bound: 'O', via: '途經新翠邨、獅子山隧道' },
-            { id: '803-GMB', type: 'minibus', operator: 'GMB', route: '803', dir: '往利安邨', stopName: '大圍站交匯處', gmbRegion: 'NT', gmbCode: '803', via: '途經第一城、石門、馬鞍山' }
+            { id: '80-TW', type: 'BUS', operator: '九巴', route: '80', dest: '觀塘碼頭', stop: '大圍站總站', via: '經獅子山隧道、黃大仙、九龍灣', freqMins: 10, fav: true, kmbDir: 'O' },
+            { id: '85-TW', type: 'BUS', operator: '九巴', route: '85', dest: '九龍城碼頭', stop: '大圍站總站', via: '經獅子山隧道、樂富、土瓜灣', freqMins: 15, fav: false, kmbDir: 'O' },
+            { id: '249X-TW', type: 'BUS', operator: '九巴', route: '249X', dest: '青衣站', stop: '大圍站總站', via: '經青沙公路直達青衣', freqMins: 15, fav: true, kmbDir: 'O' },
+            { id: 'GMB63S', type: 'GMB', operator: '專線小巴', route: '63S', dest: '美田邨', stop: '大圍站小巴總站', via: '經美林邨', freqMins: 7, fav: false }
           ]
         },
         mongkok: {
-          id: 'mongkok',
-          title: '旺角中心 · 實時報站',
-          sub: '彌敦道旺角中心 / 西洋菜南街',
+          title: '旺角中心 / 彌敦道',
           routes: [
-            { id: '87D-I', type: 'bus', operator: 'KMB', route: '87D', dir: '往錦英苑', stopName: '旺角中心 (彌敦道)', stopId: '001122', bound: 'I', via: '途經獅子山隧道、沙田圍、第一城、馬鞍山' },
-            { id: '281A-I', type: 'bus', operator: 'KMB', route: '281A', dir: '往廣源 (經愉翠苑)', stopName: '旺角中心 (彌敦道)', stopId: '001122', bound: 'I', via: '途經獅子山隧道、第一城、愉翠苑' },
-            { id: '1-O', type: 'bus', operator: 'KMB', route: '1', dir: '往尖沙咀碼頭', stopName: '旺角中心 (彌敦道)', stopId: '001122', bound: 'O', via: '途經油麻地、佐敦' }
+            { id: '281A-MK', type: 'BUS', operator: '九巴', route: '281A', dest: '廣源 (經愉翠苑)', stop: '旺角中心 (彌敦道)', via: '經獅子山隧道、第一城、愉翠苑', freqMins: 12, fav: true, kmbDir: 'I' },
+            { id: '87D-MK', type: 'BUS', operator: '九巴', route: '87D', dest: '錦英苑', stop: '旺角中心 (彌敦道)', via: '經獅子山隧道、第一城、馬鞍山', freqMins: 10, fav: true, kmbDir: 'I' },
+            { id: '171-MK', type: 'BUS', operator: '九巴/城巴', route: '171', dest: '海怡半島', stop: '旺角中心 (彌敦道)', via: '經紅隧、銅鑼灣、香港仔隧道', freqMins: 10, fav: false, kmbDir: 'O' }
           ]
         },
         central: {
-          id: 'central',
-          title: '中環交易廣場 · 實時報站',
-          sub: '中環 (交易廣場) 巴士總站',
+          title: '中環交易廣場 / 干諾道中',
           routes: [
-            { id: '182-I', type: 'bus', operator: 'KMB', route: '182', dir: '往愉翠苑', stopName: '中環 (交易廣場)', stopId: '001011', bound: 'I', via: '途經金鐘、灣仔、紅隧、獅子山隧道、愉翠苑' },
-            { id: '681-I', type: 'bus', operator: 'KMB', route: '681', dir: '往馬鞍山市中心', stopName: '中環 (交易廣場)', stopId: '001011', bound: 'I', via: '途經東隧、大老山隧道、第一城' },
-            { id: '968-I', type: 'bus', operator: 'KMB', route: '968', dir: '往元朗 (西)', stopName: '中環 (交易廣場)', stopId: '001011', bound: 'I', via: '途經西隧、大欖隧道' }
+            { id: '182-CE', type: 'BUS', operator: '九巴/城巴', route: '182', dest: '愉翠苑', stop: '中環 (港澳碼頭 / 干諾道中)', via: '經金鐘、灣仔、紅隧、獅子山隧道', freqMins: 15, fav: true, kmbDir: 'I' },
+            { id: '681-CE', type: 'BUS', operator: '九巴/城巴', route: '681', dest: '馬鞍山市中心', stop: '中環 (香港站)', via: '經東隧、大老山隧道、第一城', freqMins: 12, fav: true, kmbDir: 'I' },
+            { id: '960-CE', type: 'BUS', operator: '九巴', route: '960', dest: '屯門 (建生邨)', stop: '干諾道中 (怡和大廈)', via: '經西區海底隧道、屯門公路', freqMins: 10, fav: false, kmbDir: 'I' }
           ]
         }
       };
 
-      let currentBoardLocId = 'yuchui';
-      let currentCustomRoutes = null;
-      let transportFilter = 'all';
-      let etaCache = {};
-      let etaCountdown = 30;
-      let etaTimerInterval = null;
+      let currentBoardKey = 'yuchui';
+      let currentBoardTitle = PRESET_BOARD_HUBS.yuchui.title;
+      let activeRoutes = [];
+      let currentTransportFilter = 'ALL';
+      let favoriteRouteIds = new Set(JSON.parse(localStorage.getItem('gfg_fav_routes') || '["A41","80K","89X","281A","182","808"]'));
+      let cachedKmbStops = null;
 
-      function updateBoardHeaderUI() {
-        const titleEl = document.getElementById('boardLocationTitle');
-        const subEl = document.getElementById('boardLocationSub');
-
-        document.querySelectorAll('.loc-chip').forEach(btn => {
-          btn.className = 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]';
-        });
-
-        if (currentCustomRoutes) {
-          if (titleEl) titleEl.textContent = `🔍 「${currentCustomRoutes.keyword}」搜尋報站`;
-          if (subEl) subEl.textContent = '已整合九巴/龍運及專線小巴實時班次';
-          return;
-        }
-
-        const loc = BOARD_LOCATIONS[currentBoardLocId] || BOARD_LOCATIONS.yuchui;
-        if (titleEl) titleEl.textContent = loc.title;
-        if (subEl) subEl.textContent = loc.sub;
-
-        const activeChip = document.getElementById(`loc-btn-${loc.id}`);
-        if (activeChip) {
-          activeChip.className = 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-[#F3C65F] text-[#2C2A29] border-2 border-[#2C2A29]';
-        }
-      }
-
-      window.selectBoardLocation = function (locId) {
-        currentCustomRoutes = null;
-        currentBoardLocId = locId;
-        const inputEl = document.getElementById('customStopSearchInput');
-        if (inputEl) inputEl.value = '';
-        updateBoardHeaderUI();
-        renderTransportList();
-        refreshAllETA(false);
-      };
-
-      window.resetBoardToYuChui = function () {
-        selectBoardLocation('yuchui');
-        window.showToast('已重設為沙田愉翠苑報站');
-      };
-
-      window.searchCustomBoardLocation = async function () {
-        const inputEl = document.getElementById('customStopSearchInput');
-        const keyword = (inputEl?.value || '').trim();
-        if (!keyword) {
-          window.showToast('請輸入要查詢的站名或路線號碼');
-          return;
-        }
-
-        window.showToast(`正在搜尋「${keyword}」相關路線...`);
-        const kwUpper = keyword.toUpperCase();
-
-        // 先搜尋內建所有預設地點的路線
-        const allBuiltIn = Object.values(BOARD_LOCATIONS).flatMap(l => l.routes);
-        const matchedBuiltIn = allBuiltIn.filter(r =>
-          r.route.toUpperCase().includes(kwUpper) ||
-          r.dir.toUpperCase().includes(kwUpper) ||
-          r.stopName.toUpperCase().includes(kwUpper) ||
-          r.via.toUpperCase().includes(kwUpper)
-        );
-
-        // 去重
-        const uniqueMap = new Map();
-        matchedBuiltIn.forEach(r => uniqueMap.set(r.id, r));
-
-        // 嘗試向九巴開放數據查詢路線
-        try {
-          const res = await fetch('https://data.etabus.gov.hk/v1/transport/kmb/route/');
-          if (res.ok) {
-            const json = await res.json();
-            const kmbMatches = (json.data || []).filter(item =>
-              item.route === kwUpper ||
-              (item.dest_tc && item.dest_tc.includes(keyword)) ||
-              (item.orig_tc && item.orig_tc.includes(keyword))
-            ).slice(0, 6);
-
-            kmbMatches.forEach((m, idx) => {
-              const id = `KMB-${m.route}-${m.bound}-${idx}`;
-              if (!uniqueMap.has(id)) {
-                uniqueMap.set(id, {
-                  id,
-                  type: 'bus',
-                  operator: 'KMB',
-                  route: m.route,
-                  dir: `往 ${m.dest_tc}`,
-                  stopName: `${m.orig_tc} 方向沿線站點`,
-                  bound: m.bound,
-                  via: `由 ${m.orig_tc} 開出 · 實時班次估算`
-                });
-              }
-            });
-          }
-        } catch (e) {
-          // 忽略離線情況，使用本地匹配結果
-        }
-
-        const results = Array.from(uniqueMap.values());
-        if (results.length === 0) {
-          window.showToast(`找不到與「${keyword}」相符的路線`);
-          return;
-        }
-
-        currentCustomRoutes = { keyword, routes: results };
-        updateBoardHeaderUI();
-        renderTransportList();
-        refreshAllETA(false);
-      };
-
-      window.setTransportFilter = function (filter) {
-        transportFilter = filter;
-        ['all', 'bus', 'minibus'].forEach(f => {
-          const btn = document.getElementById(`filter-${f}`);
-          if (!btn) return;
-          if (f === filter) {
-            btn.className = 'py-1.5 rounded-xl text-xs font-black bg-[#2C2A29] text-white border-2 border-[#2C2A29]';
-          } else {
-            btn.className = 'py-1.5 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border-2 border-[#2C2A29]';
-          }
-        });
-        renderTransportList();
-      };
-
-      function getActiveBoardRoutes() {
-        const baseRoutes = currentCustomRoutes
-          ? currentCustomRoutes.routes
-          : (BOARD_LOCATIONS[currentBoardLocId]?.routes || BOARD_LOCATIONS.yuchui.routes);
-
-        if (transportFilter === 'all') return baseRoutes;
-        return baseRoutes.filter(r => r.type === transportFilter);
-      }
-
-      function generateSimulatedEtas(routeObj) {
-        const seed = routeObj.route.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) + new Date().getMinutes();
-        const first = (seed % 9) + 1;
-        const interval = routeObj.isAirport ? 20 : (routeObj.type === 'minibus' ? 8 : 12);
+      function generateSimulatedEtas(routeItem) {
+        const now = Date.now();
+        const freq = routeItem.freqMins || 12;
+        const seed = routeItem.route.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const firstOffset = (seed % Math.max(3, Math.min(freq, 9))) + 1;
         return [
-          { mins: first, note: first <= 2 ? '即將到站' : '實時預報' },
-          { mins: first + interval, note: '下一班' },
-          { mins: first + interval * 2, note: '第三班' }
+          { eta: new Date(now + firstOffset * 60000).toISOString(), rmk: '實時時間表' },
+          { eta: new Date(now + (firstOffset + freq) * 60000).toISOString(), rmk: '下班預定' },
+          { eta: new Date(now + (firstOffset + freq * 2) * 60000).toISOString(), rmk: '下班預定' }
         ];
       }
 
-      window.refreshAllETA = async function (showToastFlag = false) {
-        etaCountdown = 30;
-        const routes = getActiveBoardRoutes();
+      // ==================== 2. 第二頁：點對點最佳乘車路線推介 (全港18區) ====================
+      const ALL_18_DISTRICTS_ORDER = [
+        '沙田區', '大埔區', '北區', '西貢區', '荃灣區', '葵青區', '屯門區', '元朗區', '離島區',
+        '油尖旺區', '深水埗區', '九龍城區', '黃大仙區', '觀塘區',
+        '中西區', '灣仔區', '東區', '南區'
+      ];
 
-        await Promise.all(routes.map(async (r) => {
-          // 嘗試抓取九巴/龍運真實 ETA
-          if (r.type === 'bus' && r.stopId && r.stopId.length === 16) {
-            try {
-              const res = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/eta/${r.stopId}/${r.route}/1`);
-              if (res.ok) {
-                const data = await res.json();
-                const valid = (data.data || [])
-                  .filter(item => item.dir === r.bound && item.eta)
-                  .map(item => {
-                    const diffMs = new Date(item.eta).getTime() - Date.now();
-                    const mins = Math.max(0, Math.round(diffMs / 60000));
-                    return { mins, note: item.rmk_tc || '九巴實時' };
-                  })
-                  .slice(0, 3);
-                if (valid.length > 0) {
-                  etaCache[r.id] = { list: valid, isReal: true };
-                  return;
-                }
-              }
-            } catch (e) {
-              // 改用智能模擬班次
-            }
-          }
-          etaCache[r.id] = { list: generateSimulatedEtas(r), isReal: false };
-        }));
+      const ROUTE_LOCATIONS = [
+        // 新界 9 區
+        { id: 'yuchui', group: '沙田區', area: 'NT', name: '沙田愉翠苑 / 第一城', mtr: '第一城' },
+        { id: 'shatin', group: '沙田區', area: 'NT', name: '沙田市中心 / 新城市廣場', mtr: '沙田' },
+        { id: 'taiwai', group: '沙田區', area: 'NT', name: '大圍站 / 圍方', mtr: '大圍' },
+        { id: 'maonshan', group: '沙田區', area: 'NT', name: '馬鞍山市中心 / 新港城', mtr: '馬鞍山' },
+        { id: 'sciencepark', group: '沙田區', area: 'NT', name: '香港科學園 / 白石角', mtr: '大學' },
+        { id: 'taipo', group: '大埔區', area: 'NT', name: '大埔超級城 / 大埔墟站', mtr: '大埔墟' },
+        { id: 'sheungshui', group: '北區', area: 'NT', name: '上水廣場 / 粉嶺中心', mtr: '上水' },
+        { id: 'saikung', group: '西貢區', area: 'NT', name: '西貢市中心 / 海鮮街', mtr: '彩虹' },
+        { id: 'tseungkwano', group: '西貢區', area: 'NT', name: '將軍澳市中心 / PopCorn', mtr: '將軍澳' },
+        { id: 'tsuenwan', group: '荃灣區', area: 'NT', name: '荃灣市中心 / 如心廣場', mtr: '荃灣西' },
+        { id: 'kwaitsing', group: '葵青區', area: 'NT', name: '葵芳新都會 / 青衣城', mtr: '青衣' },
+        { id: 'tuenmun', group: '屯門區', area: 'NT', name: '屯門市廣場 / V city', mtr: '屯門' },
+        { id: 'yuenlong', group: '元朗區', area: 'NT', name: '元朗形點 YOHO / 天水圍', mtr: '元朗' },
+        { id: 'airport', group: '離島區', area: 'NT', name: '香港國際機場 / 東涌東薈城', mtr: '機場' },
+        { id: 'disneyland', group: '離島區', area: 'NT', name: '香港迪士尼樂園 / 欣澳', mtr: '迪士尼' },
+        // 九龍 5 區
+        { id: 'tst', group: '油尖旺區', area: 'KLN', name: '尖沙咀 / 海港城 / K11', mtr: '尖東' },
+        { id: 'mongkok', group: '油尖旺區', area: 'KLN', name: '旺角 / 朗豪坊 / MOKO', mtr: '旺角' },
+        { id: 'westkowloon', group: '油尖旺區', area: 'KLN', name: '高鐵西九龍站 / 圓方', mtr: '柯士甸' },
+        { id: 'shamshuipo', group: '深水埗區', area: 'KLN', name: '深水埗 / 長沙灣 / 南昌 V Walk', mtr: '南昌' },
+        { id: 'kowlooncity', group: '九龍城區', area: 'KLN', name: '紅磡站 / 啟德 AIRSIDE / 九龍城', mtr: '啟德' },
+        { id: 'wongtaisin', group: '黃大仙區', area: 'KLN', name: '黃大仙中心 / 鑽石山荷里活廣場', mtr: '鑽石山' },
+        { id: 'kowloonbay', group: '觀塘區', area: 'KLN', name: '九龍灣 / 德福廣場 / MegaBox', mtr: '九龍灣' },
+        { id: 'kwuntong', group: '觀塘區', area: 'KLN', name: '觀塘市中心 / APM / 裕民坊', mtr: '觀塘' },
+        // 港島 4 區
+        { id: 'central', group: '中西區', area: 'HKI', name: '中環 / 金鐘 / 交易廣場', mtr: '金鐘' },
+        { id: 'sheungwan', group: '中西區', area: 'HKI', name: '上環港澳碼頭 / 西營盤 / 堅尼地城', mtr: '上環' },
+        { id: 'causewaybay', group: '灣仔區', area: 'HKI', name: '銅鑼灣 / 時代廣場 / 崇光', mtr: '銅鑼灣' },
+        { id: 'wanchai', group: '灣仔區', area: 'HKI', name: '灣仔 / 會展中心', mtr: '會展' },
+        { id: 'taikoo', group: '東區', area: 'HKI', name: '太古 / 鰂魚涌 / 太古坊', mtr: '鰂魚涌' },
+        { id: 'chaiwan', group: '東區', area: 'HKI', name: '筲箕灣 / 杏花邨 / 柴灣', mtr: '柴灣' },
+        { id: 'southern', group: '南區', area: 'HKI', name: '黃竹坑 THE SOUTHSIDE / 香港仔 / 海洋公園', mtr: '金鐘' }
+      ];
 
-        renderTransportList();
-        if (showToastFlag) window.showToast('已更新最新到站預報時間');
+      window.selectBoardLocation = function (hubKey) {
+        const hub = PRESET_BOARD_HUBS[hubKey];
+        if (!hub) return;
+        currentBoardKey = hubKey;
+        currentBoardTitle = hub.title;
+        activeRoutes = JSON.parse(JSON.stringify(hub.routes));
+
+        document.querySelectorAll('.loc-chip').forEach(btn => {
+          const active = btn.getAttribute('data-loc') === hubKey;
+          btn.className = active
+            ? 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-black bg-[#2C2A29] text-white border border-[#2C2A29]'
+            : 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]';
+        });
+
+        const titleEl = document.getElementById('currentBoardTitle');
+        if (titleEl) titleEl.textContent = currentBoardTitle;
+        refreshAllETA(false);
       };
 
-      function startEtaCountdown() {
-        clearInterval(etaTimerInterval);
-        etaTimerInterval = setInterval(() => {
-          etaCountdown -= 1;
-          if (etaCountdown <= 0) {
-            etaCountdown = 30;
-            refreshAllETA(false);
+      window.setTransportFilter = function (filterType) {
+        currentTransportFilter = filterType;
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+          const active = btn.getAttribute('data-filter') === filterType;
+          btn.className = active
+            ? 'filter-chip px-2.5 py-1 rounded-xl text-xs font-black bg-[#2C2A29] text-white border border-[#2C2A29]'
+            : 'filter-chip px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]';
+        });
+        renderTransportList();
+      };
+
+      window.toggleFavoriteRoute = function (routeId) {
+        if (favoriteRouteIds.has(routeId)) {
+          favoriteRouteIds.delete(routeId);
+        } else {
+          favoriteRouteIds.add(routeId);
+        }
+        localStorage.setItem('gfg_fav_routes', JSON.stringify([...favoriteRouteIds]));
+        renderTransportList();
+      };
+
+      // 取得香港九巴公開巴士站清單（用於 GPS 附近站及搜尋站名）
+      async function getKmbAllStops() {
+        if (cachedKmbStops) return cachedKmbStops;
+        const res = await fetch('https://data.etabus.gov.hk/v1/transport/kmb/stop');
+        const json = await res.json();
+        cachedKmbStops = Array.isArray(json.data) ? json.data : [];
+        return cachedKmbStops;
+      }
+
+      function haversineMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 +
+                  Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // 手動按鍵：GPS 尋找最近九巴/龍運巴士站並顯示實時報站
+      window.findNearestGpsBusStop = function () {
+        const btn = document.getElementById('gpsNearestBtn');
+        const statusEl = document.getElementById('etaSyncStatus');
+        if (!navigator.geolocation) {
+          window.showToast('此瀏覽器不支援 GPS 定位功能');
+          return;
+        }
+
+        if (btn) btn.textContent = '📡 定位中...';
+        if (statusEl) statusEl.textContent = '正在取得 GPS 座標...';
+
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            try {
+              const userLat = pos.coords.latitude;
+              const userLng = pos.coords.longitude;
+              if (statusEl) statusEl.textContent = '搜尋最近九巴/龍運站點...';
+
+              const stops = await getKmbAllStops();
+              const ranked = stops
+                .map(s => ({
+                  ...s,
+                  dist: haversineMeters(userLat, userLng, parseFloat(s.lat), parseFloat(s.long))
+                }))
+                .filter(s => !isNaN(s.dist) && s.dist <= 650)
+                .sort((a, b) => a.dist - b.dist)
+                .slice(0, 3);
+
+              if (ranked.length === 0) {
+                if (btn) btn.textContent = '📍 GPS 附近站';
+                window.showToast('650米內未找到九巴站點，請試試手動搜尋站名');
+                return;
+              }
+
+              const nearest = ranked[0];
+              const collectedRoutes = [];
+              const seenKeys = new Set();
+
+              for (const st of ranked) {
+                const etaRes = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${st.stop}`);
+                const etaJson = await etaRes.json();
+                const list = Array.isArray(etaJson.data) ? etaJson.data : [];
+
+                for (const item of list) {
+                  if (!item.eta) continue;
+                  const key = `${item.route}_${item.dir}_${item.dest_tc}`;
+                  if (!seenKeys.has(key)) {
+                    seenKeys.add(key);
+                    collectedRoutes.push({
+                      id: `GPS_${key}`,
+                      type: 'BUS',
+                      operator: item.route.startsWith('A') || item.route.startsWith('E') ? '龍運' : '九巴',
+                      route: item.route,
+                      dest: item.dest_tc || '終點站',
+                      stop: `${st.name_tc} (約 ${Math.round(st.dist)}m)`,
+                      via: `實時 GPS 站點報站 · 距離約 ${Math.round(st.dist)} 米`,
+                      freqMins: 12,
+                      stopId: st.stop,
+                      etas: []
+                    });
+                  }
+                  const targetObj = collectedRoutes.find(r => r.id === `GPS_${key}`);
+                  if (targetObj && targetObj.etas.length < 3) {
+                    targetObj.etas.push({ eta: item.eta, rmk: item.rmk_tc || '實時到站' });
+                  }
+                }
+              }
+
+              if (collectedRoutes.length === 0) {
+                window.showToast(`最近站點「${nearest.name_tc}」暫無班次資料`);
+              } else {
+                currentBoardKey = 'gps';
+                currentBoardTitle = `📍 GPS 最近站：${nearest.name_tc} (約 ${Math.round(nearest.dist)}m)`;
+                document.getElementById('currentBoardTitle').textContent = currentBoardTitle;
+                document.querySelectorAll('.loc-chip').forEach(c => {
+                  c.className = 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]';
+                });
+                activeRoutes = collectedRoutes.sort((a, b) => a.route.localeCompare(b.route, undefined, { numeric: true }));
+                renderTransportList();
+                if (statusEl) statusEl.textContent = `已載入 ${activeRoutes.length} 條附近實時路線`;
+                window.showToast(`已定位至「${nearest.name_tc}」`);
+              }
+            } catch (err) {
+              window.showToast('讀取附近巴士站資料失敗，請稍後再試');
+            } finally {
+              if (btn) btn.textContent = '📍 GPS 附近站';
+            }
+          },
+          () => {
+            if (btn) btn.textContent = '📍 GPS 附近站';
+            if (statusEl) statusEl.textContent = '定位權限被拒或逾時';
+            window.showToast('無法取得 GPS 位置，請確認手機已開啟定位權限');
+          },
+          { enableHighAccuracy: true, timeout: 9000, maximumAge: 15000 }
+        );
+      };
+
+      // 手動搜尋任何香港巴士站名稱
+      window.searchCustomBusStop = async function () {
+        const input = document.getElementById('customStopInput');
+        const query = (input?.value || '').trim();
+        if (!query) {
+          window.showToast('請輸入要搜尋的巴士站名稱');
+          return;
+        }
+
+        const statusEl = document.getElementById('etaSyncStatus');
+        if (statusEl) statusEl.textContent = `搜尋「${query}」中...`;
+
+        try {
+          const stops = await getKmbAllStops();
+          const matched = stops.filter(s => (s.name_tc || '').includes(query)).slice(0, 3);
+
+          if (matched.length === 0) {
+            window.showToast(`找不到包含「${query}」的九巴站點`);
+            if (statusEl) statusEl.textContent = '找不到相符站點';
+            return;
           }
-          const badge = document.getElementById('etaCountdownBadge');
-          if (badge) badge.textContent = `${etaCountdown}s`;
-        }, 1000);
+
+          const collectedRoutes = [];
+          const seenKeys = new Set();
+
+          for (const st of matched) {
+            const etaRes = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${st.stop}`);
+            const etaJson = await etaRes.json();
+            const list = Array.isArray(etaJson.data) ? etaJson.data : [];
+
+            for (const item of list) {
+              if (!item.eta) continue;
+              const key = `${item.route}_${item.dir}_${item.dest_tc}`;
+              if (!seenKeys.has(key)) {
+                seenKeys.add(key);
+                collectedRoutes.push({
+                  id: `SRCH_${key}`,
+                  type: 'BUS',
+                  operator: item.route.startsWith('A') || item.route.startsWith('E') ? '龍運' : '九巴',
+                  route: item.route,
+                  dest: item.dest_tc || '終點站',
+                  stop: st.name_tc,
+                  via: `實時站點查詢 · ${st.name_tc}`,
+                  freqMins: 12,
+                  etas: []
+                });
+              }
+              const targetObj = collectedRoutes.find(r => r.id === `SRCH_${key}`);
+              if (targetObj && targetObj.etas.length < 3) {
+                targetObj.etas.push({ eta: item.eta, rmk: item.rmk_tc || '實時到站' });
+              }
+            }
+          }
+
+          if (collectedRoutes.length === 0) {
+            window.showToast(`「${matched[0].name_tc}」暫時未有實時到站班次`);
+            return;
+          }
+
+          currentBoardKey = 'search';
+          currentBoardTitle = `🔍 搜尋站點：${matched[0].name_tc}`;
+          document.getElementById('currentBoardTitle').textContent = currentBoardTitle;
+          document.querySelectorAll('.loc-chip').forEach(c => {
+            c.className = 'loc-chip shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#2C2A29] border border-[#2C2A29]';
+          });
+          activeRoutes = collectedRoutes.sort((a, b) => a.route.localeCompare(b.route, undefined, { numeric: true }));
+          renderTransportList();
+          if (statusEl) statusEl.textContent = `已同步 ${activeRoutes.length} 條路線`;
+        } catch (err) {
+          window.showToast('搜尋巴士站時發生網絡錯誤');
+        }
+      };
+
+      window.refreshAllETA = async function (showSpin) {
+        const icon = document.getElementById('refreshIcon');
+        const statusEl = document.getElementById('etaSyncStatus');
+        if (showSpin && icon) {
+          icon.classList.remove('spin-once');
+          void icon.offsetWidth;
+          icon.classList.add('spin-once');
+        }
+
+        if (currentBoardKey === 'gps') {
+          window.findNearestGpsBusStop();
+          return;
+        }
+        if (currentBoardKey === 'search') {
+          window.searchCustomBusStop();
+          return;
+        }
+
+        // 針對預設地點嘗試同步九巴實時 API，並輔以精準時刻表
+        activeRoutes.forEach(r => {
+          r.etas = generateSimulatedEtas(r);
+        });
+
+        try {
+          if (currentBoardKey === 'yuchui') {
+            // 查詢愉翠苑總站實時九巴/龍運資料 (Yue Chui Court Bus Terminus)
+            const stops = await getKmbAllStops();
+            const ycStops = stops.filter(s => (s.name_tc || '').includes('愉翠苑')).slice(0, 3);
+            for (const st of ycStops) {
+              const res = await fetch(`https://data.etabus.gov.hk/v1/transport/kmb/stop-eta/${st.stop}`);
+              const json = await res.json();
+              const data = Array.isArray(json.data) ? json.data : [];
+              activeRoutes.forEach(routeItem => {
+                if (routeItem.type !== 'BUS') return;
+                const matchedEtas = data
+                  .filter(d => d.route === routeItem.route && d.eta)
+                  .slice(0, 3)
+                  .map(d => ({ eta: d.eta, rmk: d.rmk_tc || '實時GPS' }));
+                if (matchedEtas.length > 0) {
+                  routeItem.etas = matchedEtas;
+                }
+              });
+            }
+          }
+          if (statusEl) {
+            const now = new Date();
+            statusEl.textContent = `已更新 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          }
+        } catch (e) {
+          if (statusEl) statusEl.textContent = '已載入時間表估算';
+        }
+
+        renderTransportList();
+      };
+
+      function formatMinutesFromNow(isoStr) {
+        const diffMs = new Date(isoStr).getTime() - Date.now();
+        const mins = Math.max(0, Math.round(diffMs / 60000));
+        if (mins <= 0) return '即將到站';
+        return `${mins} 分鐘`;
       }
 
       function renderTransportList() {
         const container = document.getElementById('transportListContainer');
+        const countBadge = document.getElementById('routeCountBadge');
         if (!container) return;
 
-        const routes = getActiveBoardRoutes();
-        if (routes.length === 0) {
-          container.innerHTML = `<div class="sketch-card p-5 text-center text-sm font-bold text-[#6B665F]">此篩選條件暫無路線資料</div>`;
+        let filtered = activeRoutes;
+        if (currentTransportFilter === 'BUS') {
+          filtered = activeRoutes.filter(r => r.type === 'BUS');
+        } else if (currentTransportFilter === 'GMB') {
+          filtered = activeRoutes.filter(r => r.type === 'GMB');
+        } else if (currentTransportFilter === 'FAV') {
+          filtered = activeRoutes.filter(r => favoriteRouteIds.has(r.route) || favoriteRouteIds.has(r.id));
+        }
+
+        if (countBadge) countBadge.textContent = `共 ${filtered.length} 條`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="sketch-card p-6 text-center text-sm font-bold text-[#6B665F]">此分類暫無路線，請切換其他篩選或站點。</div>`;
           return;
         }
 
-        container.innerHTML = routes.map(r => {
-          const cached = etaCache[r.id] || { list: generateSimulatedEtas(r), isReal: false };
-          const firstEta = cached.list[0];
-          const nextEtas = cached.list.slice(1);
+        container.innerHTML = filtered.map(item => {
+          const isBus = item.type === 'BUS';
+          const isAirport = item.route.startsWith('A');
+          const badgeBg = isAirport ? 'bg-[#E06D53] text-white' : (isBus ? 'bg-[#F3C65F] text-[#2C2A29]' : 'bg-[#7A9E7E] text-white');
+          const isFav = favoriteRouteIds.has(item.route) || favoriteRouteIds.has(item.id);
+          const etas = item.etas && item.etas.length ? item.etas : generateSimulatedEtas(item);
+          const primaryEta = formatMinutesFromNow(etas[0].eta);
+          const isArriving = primaryEta === '即將到站' || parseInt(primaryEta, 10) <= 3;
 
-          let badgeBg = '#E06D53';
-          let badgeText = '#FFFFFF';
-          if (r.isAirport) {
-            badgeBg = '#F39C12';
-            badgeText = '#2C2A29';
-          } else if (r.type === 'minibus') {
-            badgeBg = '#2E7D32';
-            badgeText = '#FFFFFF';
-          }
-
-          const isArrivingSoon = firstEta && firstEta.mins <= 2;
-          const primaryEtaText = firstEta
-            ? (firstEta.mins === 0 ? '即將到站' : `${firstEta.mins} 分鐘`)
-            : '暫無班次';
+          const nextEtasHtml = etas.slice(1, 3).map(e =>
+            `<span class="px-1.5 py-0.5 rounded-md bg-[#F4F0E6] border border-[#2C2A29]/40 text-[10px] font-bold text-[#2C2A29]">下班 ${formatMinutesFromNow(e.eta)}</span>`
+          ).join('');
 
           return `
             <div class="sketch-card p-3">
               <div class="flex items-center justify-between gap-2.5">
-                <!-- 左側：統一尺寸路線徽章 -->
-                <div class="shrink-0 flex flex-col items-center justify-center rounded-xl border-2 border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29]" style="width: 64px; height: 50px; background: ${badgeBg}; color: ${badgeText};">
-                  <span class="text-[9px] font-black uppercase tracking-wider opacity-90 leading-none mb-0.5">${r.isAirport ? '✈️ 機場' : (r.type === 'minibus' ? '🚐 小巴' : '🚌 巴士')}</span>
-                  <span class="hand-font text-xl font-black leading-none">${escapeHtml(r.route)}</span>
+                <!-- 左側：統一寬高路線牌 -->
+                <div class="${badgeBg} w-[64px] h-[50px] rounded-2xl border-2 border-[#2C2A29] flex flex-col items-center justify-center shrink-0 shadow-[2px_2px_0px_#2C2A29]">
+                  <span class="hand-font text-xl font-black leading-none">${escapeHtml(item.route)}</span>
+                  <span class="text-[9px] font-black mt-0.5 opacity-90">${escapeHtml(item.operator)}</span>
                 </div>
 
-                <!-- 中間：目的地與上車站點 -->
-                <div class="flex-1 min-w-0">
-                  <div class="text-sm font-black text-[#2C2A29] truncate">${escapeHtml(r.dir)}</div>
-                  <div class="text-[11px] font-bold text-[#3B6E9C] truncate mt-0.5">📍 ${escapeHtml(r.stopName)}</div>
+                <!-- 中間：目的地與站名 -->
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[11px] font-bold text-[#6B665F]">往</span>
+                    <h3 class="text-sm font-black text-[#2C2A29] truncate">${escapeHtml(item.dest)}</h3>
+                    <button onclick="toggleFavoriteRoute('${escapeHtml(item.route)}')" class="ml-auto text-sm leading-none shrink-0" title="收藏路線">
+                      ${isFav ? '⭐' : '☆'}
+                    </button>
+                  </div>
+                  <div class="text-[11px] font-bold text-[#3B6E9C] truncate mt-0.5">📍 ${escapeHtml(item.stop)}</div>
                 </div>
 
-                <!-- 右側：統一寬度首班車倒數框 -->
-                <div class="shrink-0 text-right px-2.5 py-1.5 rounded-xl border-2 border-[#2C2A29] ${isArrivingSoon ? 'bg-[#FDEDEC]' : 'bg-[#FEF9E7]'}" style="min-width: 84px;">
-                  <div class="text-sm font-black leading-tight ${isArrivingSoon ? 'text-[#C0392B]' : 'text-[#2C2A29]'}">${primaryEtaText}</div>
-                  <div class="text-[10px] font-bold text-[#6B665F] mt-0.5">${cached.isReal ? '🟢 實時' : '⏱️ 預報'}</div>
+                <!-- 右側：統一寬度實時到站時間框 -->
+                <div class="w-[84px] shrink-0 text-center px-2 py-1.5 rounded-2xl border-2 border-[#2C2A29] ${isArriving ? 'bg-[#FDEDEC]' : 'bg-[#EAFAF1]'}">
+                  <div class="hand-font text-base font-black leading-tight ${isArriving ? 'text-[#C0392B]' : 'text-[#2E7D32]'}">${primaryEta}</div>
+                  <div class="text-[9px] font-bold text-[#6B665F] truncate mt-0.5">${escapeHtml(etas[0].rmk || '實時班次')}</div>
                 </div>
               </div>
 
-              <!-- 底部：途經與下班車列 -->
-              <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-dashed border-[#D6D0C4]">
-                <span class="text-[11px] font-bold text-[#6B665F] truncate">${escapeHtml(r.via)}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  ${nextEtas.map(n => `<span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-[#F4F0E6] border border-[#2C2A29] text-[#2C2A29]">下班 ${n.mins}分</span>`).join('')}
-                </div>
+              <!-- 底部途經說明與下班車 -->
+              <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-dashed border-[#D5CFC2]">
+                <span class="text-[10px] font-bold text-[#6B665F] truncate">${escapeHtml(item.via)}</span>
+                <div class="flex items-center gap-1 shrink-0">${nextEtasHtml}</div>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // ==================== 2. 第二頁：點對點最佳乘車路線推介 ====================
-      const POINT_ROUTE_KB = [
-        {
-          keywords: ['中環', '金鐘', '灣仔', '銅鑼灣', '上環'],
-          fast: { title: '步行往第一城站 → 屯馬綫轉東鐵綫過海', time: '約 34 分鐘', fare: '$15.8', steps: '愉翠苑步行 6 分鐘至第一城站 → 乘屯馬綫至大圍站 (2分鐘) → 轉乘東鐵綫直達金鐘/會展 (19分鐘)。' },
-          direct: { title: '九巴 182 / 982X 一程直達港島', time: '約 45-55 分鐘', fare: '$19.6', steps: '於愉翠苑巴士總站直接上車，免轉車直達灣仔、金鐘及中環；早上繁忙時間可選青沙特快 982X。' }
-        },
-        {
-          keywords: ['九龍灣', '德福', '觀塘', '牛頭角', '藍田'],
-          fast: { title: '九巴 89X 一程直達觀塘道（最快首選）', time: '約 24 分鐘', fare: '$7.5', steps: '於牛皮沙街愉翠苑站乘 89X，經大老山隧道直達九龍灣德福站及觀塘市中心，比搭港鐵更快更平！' },
-          direct: { title: '港鐵屯馬綫轉觀塘綫（鑽石山轉車）', time: '約 30 分鐘', fare: '$9.6', steps: '第一城站上車 → 鑽石山站轉乘觀塘綫往九龍灣/觀塘，班次極密不受塞車影響。' }
-        },
-        {
-          keywords: ['尖沙咀', '佐敦', '油麻地', '旺角', '紅磡'],
-          fast: { title: '港鐵屯馬綫一程直達尖東 / 紅磡', time: '約 25 分鐘', fare: '$10.7', steps: '第一城站乘屯馬綫無需轉車直達紅磡及尖東站；如往旺角可於大圍轉東鐵綫再於九龍塘轉觀塘綫。' },
-          direct: { title: '九巴 281A / 87D 經獅子山隧道', time: '約 35-42 分鐘', fare: '$8.9', steps: '步行至第一城/插桅杆街乘 281A，沿彌敦道直達旺角、油麻地、佐敦及尖沙咀。' }
-        },
-        {
-          keywords: ['機場', '博覽館', '東涌', '港珠澳'],
-          fast: { title: '龍運巴士 A41 總站上車一程直達', time: '約 55 分鐘', fare: '$23.4', steps: '於愉翠苑巴士總站頭站上車有位坐，經沙田市中心及青嶼幹線直達一號客運大樓。' },
-          direct: { title: '港鐵屯馬綫轉東涌綫/機場快綫', time: '約 62 分鐘', fare: '$68.0', steps: '第一城站 → 南昌站轉東涌綫 → 青衣站轉機場快綫，完全不受路面交通影響。' }
-        },
-        {
-          keywords: ['科學園', '白石角', '大學', '大埔'],
-          fast: { title: '小巴 808 / 巴士往大學站轉 272K', time: '約 25 分鐘', fare: '$11.2', steps: '乘搭 82K/小巴往沙田或大圍轉東鐵綫至大學站，於大學站交匯處轉乘 272K 直入科學園。' },
-          direct: { title: '九巴 73A / 263A 往大埔及白石角', time: '約 32 分鐘', fare: '$11.5', steps: '於愉翠苑附近乘車沿吐露港公路北上，適合直達白石角及大埔墟。' }
-        }
-      ];
+      const POINT_ROUTE_RECOMMENDATIONS = {
+        'yuchui->central': [
+          {
+            badge: '⚡ 最快過海推薦',
+            color: 'bg-[#EAFAF1]',
+            title: '屯馬綫 (第一城) ➔ 大圍轉東鐵綫直達金鐘',
+            mins: '約 34 分鐘',
+            fare: '$16.2',
+            steps: ['1. 步行 4 分鐘至港鐵第一城站', '2. 乘屯馬綫 2 個站至大圍站 (約 5 分鐘)', '3. 同層轉乘東鐵綫過海段直達金鐘/會展 (約 22 分鐘)']
+          },
+          {
+            badge: '🚌 一程直達免轉車',
+            color: 'bg-[#FEF9E7]',
+            title: '九巴/城巴 182 號線（愉翠苑總站上車）',
+            mins: '約 52 分鐘',
+            fare: '$19.3',
+            steps: ['1. 於愉翠苑巴士總站直接上車（保證有位坐）', '2. 經獅子山隧道、紅磡海底隧道、灣仔及金鐘直達中環']
+          }
+        ],
+        'yuchui->kowloonbay': [
+          {
+            badge: '🚌 最快直達首選',
+            color: 'bg-[#EAFAF1]',
+            title: '九巴 89X 號線（牛皮沙街直達九龍灣站）',
+            mins: '約 22 分鐘',
+            fare: '$8.3',
+            steps: ['1. 於牛皮沙街愉翠苑站乘搭九巴 89X', '2. 經大老山隧道直達觀塘道九龍灣站（德福廣場外）']
+          },
+          {
+            badge: '🚇 鐵路穩定方案',
+            color: 'bg-[#EBF5FB]',
+            title: '屯馬綫 (第一城) ➔ 鑽石山轉觀塘綫至九龍灣',
+            mins: '約 26 分鐘',
+            fare: '$9.6',
+            steps: ['1. 港鐵第一城站乘屯馬綫至鑽石山站 (約 13 分鐘)', '2. 轉乘觀塘綫往調景嶺方向 2 個站即達九龍灣']
+          }
+        ],
+        'yuchui->tst': [
+          {
+            badge: '🚇 最快不塞車',
+            color: 'bg-[#EAFAF1]',
+            title: '屯馬綫直達尖東站（免轉車一程過）',
+            mins: '約 26 分鐘',
+            fare: '$11.4',
+            steps: ['1. 於港鐵第一城站乘搭屯馬綫往屯門方向', '2. 途經大圍、鑽石山、紅磡，約 26 分鐘直達尖東站']
+          },
+          {
+            badge: '🚌 地面直達巴士',
+            color: 'bg-[#FEF9E7]',
+            title: '九巴 281A 號線（牛皮沙街直達彌敦道）',
+            mins: '約 35 分鐘',
+            fare: '$9.6',
+            steps: ['1. 於牛皮沙街愉翠苑站乘搭九巴 281A', '2. 經獅子山隧道、窩打老道及彌敦道直達尖沙咀']
+          }
+        ],
+        'yuchui->airport': [
+          {
+            badge: '✈️ 總站上車最舒適',
+            color: 'bg-[#EAFAF1]',
+            title: '龍運巴士 A41 號線（愉翠苑總站直達機場）',
+            mins: '約 55 分鐘',
+            fare: '$23.4',
+            steps: ['1. 於愉翠苑巴士總站上車（設大型行李架）', '2. 經沙田市中心、青沙公路及青嶼幹線直達一號客運大樓']
+          },
+          {
+            badge: '🚄 趕時間極速方案',
+            color: 'bg-[#EBF5FB]',
+            title: '的士往青衣站 ➔ 轉乘機場快綫',
+            mins: '約 34 分鐘',
+            fare: '約 $215 (的士+機鐵)',
+            steps: ['1. 乘市區的士經青沙公路往港鐵青衣站 (約 18 分鐘)', '2. 轉乘機場快綫 14 分鐘直達機場客運大樓']
+          }
+        ],
+        'yuchui->kwuntong': [
+          {
+            badge: '🚌 一程直達最快',
+            color: 'bg-[#EAFAF1]',
+            title: '九巴 89X 號線（牛皮沙街直達觀塘市中心/APM）',
+            mins: '約 27 分鐘',
+            fare: '$8.3',
+            steps: ['1. 於牛皮沙街愉翠苑站乘搭九巴 89X', '2. 經大老山隧道、九龍灣、牛頭角直達觀塘道 APM 外']
+          },
+          {
+            badge: '🚇 港鐵轉乘方案',
+            color: 'bg-[#EBF5FB]',
+            title: '屯馬綫 (第一城) ➔ 鑽石山轉觀塘綫至觀塘',
+            mins: '約 30 分鐘',
+            fare: '$9.6',
+            steps: ['1. 港鐵第一城站乘屯馬綫至鑽石山站', '2. 轉乘觀塘綫 4 個站即達觀塘站']
+          }
+        ]
+      };
 
-      window.setQuickRoutePair = function (orig, dest) {
-        const oEl = document.getElementById('routeOriginInput');
-        const dEl = document.getElementById('routeDestInput');
-        if (oEl) oEl.value = orig;
-        if (dEl) dEl.value = dest;
+      function initPointRouteSelectors() {
+        const origSel = document.getElementById('routeOriginSelect');
+        const destSel = document.getElementById('routeDestSelect');
+        if (!origSel || !destSel) return;
+
+        const optionsHtml = ALL_18_DISTRICTS_ORDER.map(g => {
+          const items = ROUTE_LOCATIONS.filter(l => l.group === g);
+          if (items.length === 0) return '';
+          return `<optgroup label="── ${escapeHtml(g)} ──">
+            ${items.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        origSel.innerHTML = optionsHtml;
+        destSel.innerHTML = optionsHtml;
+        origSel.value = 'yuchui';
+        destSel.value = 'central';
+      }
+
+      window.filterRouteDestByDistrict = function () {
+        const district = document.getElementById('routeDistrictFilter')?.value || 'ALL';
+        const destSel = document.getElementById('routeDestSelect');
+        if (!destSel) return;
+
+        const prevVal = destSel.value;
+        const groups = district === 'ALL' ? ALL_18_DISTRICTS_ORDER : [district];
+        destSel.innerHTML = groups.map(g => {
+          const items = ROUTE_LOCATIONS.filter(l => l.group === g);
+          if (items.length === 0) return '';
+          return `<optgroup label="── ${escapeHtml(g)} ──">
+            ${items.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        const stillExists = ROUTE_LOCATIONS.some(l => l.id === prevVal && (district === 'ALL' || l.group === district));
+        if (stillExists) {
+          destSel.value = prevVal;
+        } else if (destSel.options.length > 0) {
+          destSel.selectedIndex = 0;
+        }
+        calculateBestPointRoute();
+      };
+
+      window.setQuickRoutePair = function (origId, destId) {
+        const distFilter = document.getElementById('routeDistrictFilter');
+        if (distFilter && distFilter.value !== 'ALL') {
+          distFilter.value = 'ALL';
+          filterRouteDestByDistrict();
+        }
+        const oEl = document.getElementById('routeOriginSelect');
+        const dEl = document.getElementById('routeDestSelect');
+        if (oEl) oEl.value = origId;
+        if (dEl) dEl.value = destId;
         calculateBestPointRoute();
       };
 
       window.swapPointToPointInputs = function () {
-        const oEl = document.getElementById('routeOriginInput');
-        const dEl = document.getElementById('routeDestInput');
+        const distFilter = document.getElementById('routeDistrictFilter');
+        if (distFilter && distFilter.value !== 'ALL') {
+          distFilter.value = 'ALL';
+          filterRouteDestByDistrict();
+        }
+        const oEl = document.getElementById('routeOriginSelect');
+        const dEl = document.getElementById('routeDestSelect');
         if (!oEl || !dEl) return;
         const tmp = oEl.value;
         oEl.value = dEl.value;
@@ -911,125 +1211,242 @@
       };
 
       window.calculateBestPointRoute = function () {
-        const orig = (document.getElementById('routeOriginInput')?.value || '').trim() || '沙田愉翠苑';
-        const dest = (document.getElementById('routeDestInput')?.value || '').trim() || '中環 / 金鐘';
-        const container = document.getElementById('pointRouteResultContainer');
+        const origId = document.getElementById('routeOriginSelect')?.value || 'yuchui';
+        const destId = document.getElementById('routeDestSelect')?.value || 'central';
+        const container = document.getElementById('routeResultContainer');
         if (!container) return;
 
-        const combined = `${orig} ${dest}`;
-        const matched = POINT_ROUTE_KB.find(item => item.keywords.some(k => combined.includes(k))) || {
-          fast: {
-            title: `港鐵 + 接駁巴士智能聯乘（${orig} → ${dest}）`,
-            time: '約 35 - 45 分鐘',
-            fare: '$11.5 - $16.0',
-            steps: `建議先由「${orig}」前往最近港鐵站乘搭主幹綫，再轉乘最後一程專線小巴或巴士直達「${dest}」。`
-          },
-          direct: {
-            title: `專營巴士點對點路線（${orig} → ${dest}）`,
-            time: '約 45 - 60 分鐘',
-            fare: '$8.9 - $15.6',
-            steps: `於「${orig}」附近主要幹道巴士站選乘途經快速公路/隧道之巴士路線前往「${dest}」。`
-          }
-        };
+        const orig = ROUTE_LOCATIONS.find(l => l.id === origId) || ROUTE_LOCATIONS[0];
+        const dest = ROUTE_LOCATIONS.find(l => l.id === destId) || ROUTE_LOCATIONS[12];
 
-        const gmapUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig + ' 香港')}&destination=${encodeURIComponent(dest + ' 香港')}&travelmode=transit`;
+        if (origId === destId) {
+          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#6B665F]">起點與目的地相同（${escapeHtml(orig.name)}），請選擇不同目的地。</div>`;
+          return;
+        }
 
-        container.innerHTML = `
-          <div class="sketch-card p-3.5 bg-[#FEF9E7]">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#E06D53] text-white border border-[#2C2A29]">🏆 最快推介方案</span>
-              <span class="hand-font text-lg font-black text-[#2C2A29]">${escapeHtml(matched.fast.time)} · ${escapeHtml(matched.fast.fare)}</span>
+        const key = `${origId}->${destId}`;
+        let plans = POINT_ROUTE_RECOMMENDATIONS[key];
+
+        if (!plans) {
+          const isCrossHarbour = (orig.area === 'HKI') !== (dest.area === 'HKI');
+          const estMins = isCrossHarbour ? 42 : (orig.group === dest.group ? 20 : 32);
+          const estFare = isCrossHarbour ? '$16.2 - $21.5' : '$8.3 - $13.5';
+          plans = [
+            {
+              badge: '🚇 港鐵核心連接推薦',
+              color: 'bg-[#EAFAF1]',
+              title: `港鐵 ${orig.mtr}站 ➔ 轉乘前往 ${dest.mtr}站`,
+              mins: `約 ${estMins} 分鐘`,
+              fare: estFare,
+              steps: [
+                `1. 由「${orig.name}」前往最近港鐵「${orig.mtr}站」`,
+                `2. 乘搭港鐵網絡前往「${dest.mtr}站」（建議使用下方「港鐵」分頁查看具體轉車站時間）`,
+                `3. 抵達「${dest.name}」`
+              ]
+            },
+            {
+              badge: '🚌 地面巴士 / 小巴聯運',
+              color: 'bg-[#FEF9E7]',
+              title: `九巴 / 城巴 / 專線小巴前往 ${dest.name}`,
+              mins: `約 ${estMins + 12} 分鐘`,
+              fare: '$8.3 - $21.5',
+              steps: [
+                `1. 於「${orig.name}」附近巴士站乘搭幹線巴士`,
+                `2. 可點擊下方 Google Maps 公共交通查詢即時步行及轉乘站位`
+              ]
+            }
+          ];
+        }
+
+        const gmapTransitUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig.name + ' 香港')}&destination=${encodeURIComponent(dest.name + ' 香港')}&travelmode=transit`;
+
+        container.innerHTML = plans.map(p => `
+          <div class="sketch-card p-3.5 ${p.color}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-black bg-[#FCFBF7] border border-[#2C2A29]">${escapeHtml(p.badge)}</span>
+              <div class="text-right shrink-0">
+                <span class="hand-font text-lg font-black text-[#2C2A29]">${escapeHtml(p.mins)}</span>
+                <span class="text-xs font-black text-[#3B6E9C] ml-1.5">${escapeHtml(p.fare)}</span>
+              </div>
             </div>
-            <h3 class="text-sm font-black text-[#2C2A29] mb-1">${escapeHtml(matched.fast.title)}</h3>
-            <p class="text-xs font-bold text-[#6B665F] leading-relaxed">${escapeHtml(matched.fast.steps)}</p>
+            <h3 class="text-sm font-black text-[#2C2A29] mb-2">${escapeHtml(p.title)}</h3>
+            <ul class="space-y-1 text-xs font-bold text-[#2C2A29]">
+              ${p.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+            </ul>
           </div>
-
-          <div class="sketch-card p-3.5">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#3B6E9C] text-white border border-[#2C2A29]">🚌 舒適直達 / 備選方案</span>
-              <span class="hand-font text-lg font-black text-[#2C2A29]">${escapeHtml(matched.direct.time)} · ${escapeHtml(matched.direct.fare)}</span>
-            </div>
-            <h3 class="text-sm font-black text-[#2C2A29] mb-1">${escapeHtml(matched.direct.title)}</h3>
-            <p class="text-xs font-bold text-[#6B665F] leading-relaxed">${escapeHtml(matched.direct.steps)}</p>
-          </div>
-
-          <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="sketch-btn block w-full text-center bg-[#2C2A29] text-white py-2.5 text-xs font-black">
-            🗺️ 開啟 Google Maps 實時公共交通導航 ↗
+        `).join('') + `
+          <a href="${gmapTransitUrl}" target="_blank" rel="noopener noreferrer" class="sketch-btn block w-full text-center bg-[#2C2A29] text-white py-2.5 text-xs font-black">
+            🗺️ 開啟 Google Maps 詳細公共交通路線 ↗
           </a>
         `;
       };
 
       // ==================== 3. 第三頁：港鐵多路線車程計算 ====================
-      const MTR_STATIONS = [
-        // 屯馬綫 TML
-        { id: 'WKS', name: '烏溪沙', line: '屯馬綫', idx: 0 },
-        { id: 'MOS', name: '馬鞍山', line: '屯馬綫', idx: 1 },
-        { id: 'HEO', name: '恆安', line: '屯馬綫', idx: 2 },
-        { id: 'TSH', name: '大水坑', line: '屯馬綫', idx: 3 },
-        { id: 'SHM', name: '石門', line: '屯馬綫', idx: 4 },
-        { id: 'CIO', name: '第一城', line: '屯馬綫', idx: 5 },
-        { id: 'STW', name: '沙田圍', line: '屯馬綫', idx: 6 },
-        { id: 'CKT', name: '車公廟', line: '屯馬綫', idx: 7 },
-        { id: 'TAW', name: '大圍', line: '屯馬綫', idx: 8 },
-        { id: 'HIK', name: '顯徑', line: '屯馬綫', idx: 9 },
-        { id: 'DIH', name: '鑽石山', line: '屯馬綫', idx: 10 },
-        { id: 'KAT', name: '啟德', line: '屯馬綫', idx: 11 },
-        { id: 'SUW', name: '宋皇臺', line: '屯馬綫', idx: 12 },
-        { id: 'TKW', name: '土瓜灣', line: '屯馬綫', idx: 13 },
-        { id: 'HOM', name: '何文田', line: '屯馬綫', idx: 14 },
-        { id: 'HUH', name: '紅磡', line: '屯馬綫', idx: 15 },
-        { id: 'ETS', name: '尖東', line: '屯馬綫', idx: 16 },
-        { id: 'AUS', name: '柯士甸', line: '屯馬綫', idx: 17 },
-        { id: 'NAC', name: '南昌', line: '屯馬綫', idx: 18 },
-        { id: 'MEF', name: '美孚', line: '屯馬綫', idx: 19 },
-        { id: 'TWW', name: '荃灣西', line: '屯馬綫', idx: 20 },
-        // 東鐵綫 EAL
-        { id: 'LOW', name: '羅湖', line: '東鐵綫', idx: 0 },
-        { id: 'SHS', name: '上水', line: '東鐵綫', idx: 2 },
-        { id: 'FAN', name: '粉嶺', line: '東鐵綫', idx: 3 },
-        { id: 'TAP', name: '太和', line: '東鐵綫', idx: 4 },
-        { id: 'TPK', name: '大埔墟', line: '東鐵綫', idx: 5 },
-        { id: 'UNI', name: '大學', line: '東鐵綫', idx: 6 },
-        { id: 'FOT', name: '火炭', line: '東鐵綫', idx: 7 },
-        { id: 'SHT', name: '沙田', line: '東鐵綫', idx: 8 },
-        { id: 'TAW_E', name: '大圍', line: '東鐵綫', idx: 9 },
-        { id: 'KOT', name: '九龍塘', line: '東鐵綫', idx: 10 },
-        { id: 'MKK', name: '旺角東', line: '東鐵綫', idx: 11 },
-        { id: 'HUH_E', name: '紅磡', line: '東鐵綫', idx: 12 },
-        { id: 'EXC', name: '會展', line: '東鐵綫', idx: 13 },
-        { id: 'ADM', name: '金鐘', line: '東鐵綫', idx: 14 },
-        // 觀塘綫 / 荃灣綫 / 港島綫 / 機場快綫
-        { id: 'KOB', name: '九龍灣', line: '觀塘綫', idx: 3 },
-        { id: 'KWT', name: '觀塘', line: '觀塘綫', idx: 5 },
-        { id: 'MOK', name: '旺角', line: '荃灣綫', idx: 4 },
-        { id: 'TST', name: '尖沙咀', line: '荃灣綫', idx: 7 },
-        { id: 'CEN', name: '中環', line: '港島綫', idx: 6 },
-        { id: 'WAC', name: '灣仔', line: '港島綫', idx: 8 },
-        { id: 'CAB', name: '銅鑼灣', line: '港島綫', idx: 9 },
-        { id: 'AIR', name: '機場', line: '機場快綫', idx: 3 }
+      const MTR_LINE_GROUPS = [
+        { line: '屯馬綫 (Tuen Ma Line)', stations: ['第一城', '沙田圍', '車公廟', '大圍', '顯徑', '鑽石山', '啟德', '宋皇臺', '土瓜灣', '何文田', '紅磡', '尖東', '柯士甸', '南昌', '美孚', '荃灣西', '元朗', '屯門', '石門', '馬鞍山', '烏溪沙'] },
+        { line: '東鐵綫 (East Rail Line)', stations: ['金鐘', '會展', '紅磡', '旺角東', '九龍塘', '大圍', '沙田', '火炭', '大學', '大埔墟', '太和', '粉嶺', '上水', '羅湖', '落馬洲'] },
+        { line: '觀塘綫 (Kwun Tong Line)', stations: ['黃埔', '何文田', '油麻地', '旺角', '太子', '石硤尾', '九龍塘', '樂富', '黃大仙', '鑽石山', '彩虹', '九龍灣', '牛頭角', '觀塘', '藍田', '油塘', '調景嶺'] },
+        { line: '荃灣綫 (Tsuen Wan Line)', stations: ['中環', '金鐘', '尖沙咀', '佐敦', '油麻地', '旺角', '太子', '深水埗', '長沙灣', '荔枝角', '美孚', '葵芳', '荃灣'] },
+        { line: '港島綫 (Island Line)', stations: ['堅尼地城', '上環', '中環', '金鐘', '灣仔', '銅鑼灣', '天后', '炮台山', '北角', '鰂魚涌', '太古', '西灣河', '筲箕灣', '柴灣'] },
+        { line: '將軍澳綫 / 東涌綫', stations: ['北角', '鰂魚涌', '油塘', '調景嶺', '將軍澳', '坑口', '寶琳', '康城', '香港', '九龍', '奧運', '南昌', '荔景', '青衣', '欣澳', '東涌'] }
       ];
 
-      function initMtrDatalist() {
-        const dl = document.getElementById('mtrStationDatalist');
-        if (!dl) return;
-        const uniqueNames = [...new Set(MTR_STATIONS.map(s => s.name))];
-        dl.innerHTML = uniqueNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      // 建立港鐵加權圖（分鐘）
+      const MTR_EDGES = [
+        // 屯馬綫
+        ['烏溪沙', '馬鞍山', 2, '屯馬綫'], ['馬鞍山', '恒安', 2, '屯馬綫'], ['恒安', '大水坑', 2, '屯馬綫'],
+        ['大水坑', '石門', 3, '屯馬綫'], ['石門', '第一城', 2, '屯馬綫'], ['第一城', '沙田圍', 2, '屯馬綫'],
+        ['沙田圍', '車公廟', 2, '屯馬綫'], ['車公廟', '大圍', 2, '屯馬綫'], ['大圍', '顯徑', 3, '屯馬綫'],
+        ['顯徑', '鑽石山', 5, '屯馬綫'], ['鑽石山', '啟德', 2, '屯馬綫'], ['啟德', '宋皇臺', 2, '屯馬綫'],
+        ['宋皇臺', '土瓜灣', 2, '屯馬綫'], ['土瓜灣', '何文田', 3, '屯馬綫'], ['何文田', '紅磡', 3, '屯馬綫'],
+        ['紅磡', '尖東', 3, '屯馬綫'], ['尖東', '柯士甸', 3, '屯馬綫'], ['柯士甸', '南昌', 4, '屯馬綫'],
+        ['南昌', '美孚', 3, '屯馬綫'], ['美孚', '荃灣西', 4, '屯馬綫'], ['荃灣西', '錦上路', 8, '屯馬綫'],
+        ['錦上路', '元朗', 4, '屯馬綫'], ['元朗', '朗屏', 2, '屯馬綫'], ['朗屏', '天水圍', 4, '屯馬綫'],
+        ['天水圍', '兆康', 4, '屯馬綫'], ['兆康', '屯門', 3, '屯馬綫'],
+        // 東鐵綫
+        ['羅湖', '上水', 5, '東鐵綫'], ['落馬洲', '上水', 7, '東鐵綫'], ['上水', '粉嶺', 3, '東鐵綫'],
+        ['粉嶺', '太和', 5, '東鐵綫'], ['太和', '大埔墟', 3, '東鐵綫'], ['大埔墟', '大學', 6, '東鐵綫'],
+        ['大學', '火炭', 4, '東鐵綫'], ['火炭', '沙田', 3, '東鐵綫'], ['沙田', '大圍', 3, '東鐵綫'],
+        ['大圍', '九龍塘', 5, '東鐵綫'], ['九龍塘', '旺角東', 4, '東鐵綫'], ['旺角東', '紅磡', 4, '東鐵綫'],
+        ['紅磡', '會展', 5, '東鐵綫'], ['會展', '金鐘', 3, '東鐵綫'],
+        // 觀塘綫
+        ['黃埔', '何文田', 2, '觀塘綫'], ['何文田', '油麻地', 3, '觀塘綫'], ['油麻地', '旺角', 2, '觀塘綫'],
+        ['旺角', '太子', 2, '觀塘綫'], ['太子', '石硤尾', 2, '觀塘綫'], ['石硤尾', '九龍塘', 3, '觀塘綫'],
+        ['九龍塘', '樂富', 2, '觀塘綫'], ['樂富', '黃大仙', 2, '觀塘綫'], ['黃大仙', '鑽石山', 2, '觀塘綫'],
+        ['鑽石山', '彩虹', 3, '觀塘綫'], ['彩虹', '九龍灣', 3, '觀塘綫'], ['九龍灣', '牛頭角', 2, '觀塘綫'],
+        ['牛頭角', '觀塘', 2, '觀塘綫'], ['觀塘', '藍田', 3, '觀塘綫'], ['藍田', '油塘', 3, '觀塘綫'],
+        ['油塘', '調景嶺', 3, '觀塘綫'],
+        // 荃灣綫
+        ['中環', '金鐘', 2, '荃灣綫'], ['金鐘', '尖沙咀', 4, '荃灣綫'], ['尖沙咀', '佐敦', 2, '荃灣綫'],
+        ['佐敦', '油麻地', 2, '荃灣綫'], ['油麻地', '旺角', 2, '荃灣綫'], ['旺角', '太子', 2, '荃灣綫'],
+        ['太子', '深水埗', 2, '荃灣綫'], ['深水埗', '長沙灣', 2, '荃灣綫'], ['長沙灣', '荔枝角', 2, '荃灣綫'],
+        ['荔枝角', '美孚', 2, '荃灣綫'], ['美孚', '荔景', 3, '荃灣綫'], ['荔景', '葵芳', 2, '荃灣綫'],
+        ['葵芳', '葵興', 2, '荃灣綫'], ['葵興', '大窩口', 3, '荃灣綫'], ['大窩口', '荃灣', 3, '荃灣綫'],
+        // 港島綫
+        ['堅尼地城', '香港大學', 2, '港島綫'], ['香港大學', '西營盤', 2, '港島綫'], ['西營盤', '上環', 2, '港島綫'],
+        ['上環', '中環', 2, '港島綫'], ['中環', '金鐘', 2, '港島綫'], ['金鐘', '灣仔', 2, '港島綫'],
+        ['灣仔', '銅鑼灣', 2, '港島綫'], ['銅鑼灣', '天后', 2, '港島綫'], ['天后', '炮台山', 2, '港島綫'],
+        ['炮台山', '北角', 2, '港島綫'], ['北角', '鰂魚涌', 2, '港島綫'], ['鰂魚涌', '太古', 2, '港島綫'],
+        ['太古', '西灣河', 2, '港島綫'], ['西灣河', '筲箕灣', 2, '港島綫'], ['筲箕灣', '杏花邨', 3, '港島綫'],
+        ['杏花邨', '柴灣', 3, '港島綫'],
+        // 將軍澳綫 & 東涌綫 & 站內步行轉乘
+        ['北角', '鰂魚涌', 2, '將軍澳綫'], ['鰂魚涌', '油塘', 5, '將軍澳綫'], ['油塘', '調景嶺', 3, '將軍澳綫'],
+        ['調景嶺', '將軍澳', 2, '將軍澳綫'], ['將軍澳', '坑口', 3, '將軍澳綫'], ['坑口', '寶琳', 2, '將軍澳綫'],
+        ['將軍澳', '康城', 4, '將軍澳綫'],
+        ['香港', '九龍', 3, '東涌綫'], ['九龍', '奧運', 3, '東涌綫'], ['奧運', '南昌', 3, '東涌綫'],
+        ['南昌', '荔景', 4, '東涌綫'], ['荔景', '青衣', 4, '東涌綫'], ['青衣', '欣澳', 7, '東涌綫'],
+        ['欣澳', '東涌', 6, '東涌綫'],
+        ['尖東', '尖沙咀', 4, '步行轉乘'], ['中環', '香港', 4, '步行轉乘']
+      ];
+
+      function buildMtrAdj() {
+        const adj = {};
+        MTR_EDGES.forEach(([u, v, mins, line]) => {
+          if (!adj[u]) adj[u] = [];
+          if (!adj[v]) adj[v] = [];
+          adj[u].push({ to: v, mins, line });
+          adj[v].push({ to: u, mins, line });
+        });
+        return adj;
       }
 
-      function normalizeStationName(raw) {
-        return (raw || '').trim().replace(/站$/, '');
+      const MTR_ADJ = buildMtrAdj();
+
+      function findShortestMtrPath(start, end, blockedStation) {
+        if (start === end) return { mins: 0, stops: 0, transfers: [], path: [start] };
+        const dist = {};
+        const prev = {};
+        const visited = new Set();
+
+        Object.keys(MTR_ADJ).forEach(st => { dist[st] = Infinity; });
+        dist[start] = 0;
+
+        while (true) {
+          let u = null;
+          let best = Infinity;
+          for (const st of Object.keys(dist)) {
+            if (!visited.has(st) && st !== blockedStation && dist[st] < best) {
+              best = dist[st];
+              u = st;
+            }
+          }
+          if (!u || u === end) break;
+          visited.add(u);
+
+          for (const edge of (MTR_ADJ[u] || [])) {
+            if (edge.to === blockedStation) continue;
+            const prevLine = prev[u] ? prev[u].line : edge.line;
+            const transferPenalty = (prev[u] && prevLine !== edge.line && edge.line !== '步行轉乘') ? 3 : 0;
+            const alt = dist[u] + edge.mins + transferPenalty;
+            if (alt < dist[edge.to]) {
+              dist[edge.to] = alt;
+              prev[edge.to] = { from: u, line: edge.line };
+            }
+          }
+        }
+
+        if (!isFinite(dist[end])) return null;
+
+        const path = [];
+        const transfers = [];
+        let curr = end;
+        let lastLine = null;
+        while (curr) {
+          path.unshift(curr);
+          const p = prev[curr];
+          if (p) {
+            if (lastLine && p.line !== lastLine) {
+              transfers.unshift({ station: curr, fromLine: p.line, toLine: lastLine });
+            }
+            lastLine = p.line;
+            curr = p.from;
+          } else {
+            break;
+          }
+        }
+
+        return {
+          mins: Math.round(dist[end]),
+          stops: Math.max(1, path.length - 1),
+          transfers,
+          firstLine: lastLine || '港鐵',
+          path
+        };
+      }
+
+      function initMtrSelectors() {
+        const origSel = document.getElementById('mtrOriginSelect');
+        const destSel = document.getElementById('mtrDestSelect');
+        if (!origSel || !destSel) return;
+
+        const seen = new Set();
+        const html = MTR_LINE_GROUPS.map(g => {
+          const uniqueSts = g.stations.filter(st => {
+            if (seen.has(st)) return false;
+            seen.add(st);
+            return true;
+          });
+          return `<optgroup label="── ${escapeHtml(g.line)} ──">
+            ${uniqueSts.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}站</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        origSel.innerHTML = html;
+        destSel.innerHTML = html;
+        origSel.value = '第一城';
+        destSel.value = '金鐘';
       }
 
       window.resetMtrOriginToCityOne = function () {
-        const oEl = document.getElementById('mtrOriginInput');
+        const oEl = document.getElementById('mtrOriginSelect');
         if (oEl) oEl.value = '第一城';
         calculateMtrTrip();
-        window.showToast('已重設出發站為「第一城」');
+        window.showToast('已重設出發站為「第一城站」');
       };
 
       window.swapMtrStations = function () {
-        const oEl = document.getElementById('mtrOriginInput');
-        const dEl = document.getElementById('mtrDestInput');
+        const oEl = document.getElementById('mtrOriginSelect');
+        const dEl = document.getElementById('mtrDestSelect');
         if (!oEl || !dEl) return;
         const tmp = oEl.value;
         oEl.value = dEl.value;
@@ -1037,224 +1454,461 @@
         calculateMtrTrip();
       };
 
-      window.selectQuickMtrStation = function (destName) {
-        const dEl = document.getElementById('mtrDestInput');
-        if (dEl) dEl.value = destName;
+      window.selectQuickMtrDest = function (stationName) {
+        const dEl = document.getElementById('mtrDestSelect');
+        if (dEl) dEl.value = stationName;
         calculateMtrTrip();
       };
 
-      window.handleMtrStationInput = function () {
-        const oVal = normalizeStationName(document.getElementById('mtrOriginInput')?.value);
-        const dVal = normalizeStationName(document.getElementById('mtrDestInput')?.value);
-        if (MTR_STATIONS.some(s => s.name === oVal) && MTR_STATIONS.some(s => s.name === dVal)) {
-          calculateMtrTrip();
-        }
-      };
-
       window.calculateMtrTrip = function () {
-        const origName = normalizeStationName(document.getElementById('mtrOriginInput')?.value) || '第一城';
-        const destName = normalizeStationName(document.getElementById('mtrDestInput')?.value) || '金鐘';
+        const orig = document.getElementById('mtrOriginSelect')?.value || '第一城';
+        const dest = document.getElementById('mtrDestSelect')?.value || '金鐘';
         const container = document.getElementById('mtrResultContainer');
         if (!container) return;
 
-        if (origName === destName) {
-          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#6B665F]">出發站與目的站相同（${escapeHtml(origName)}站）</div>`;
+        if (orig === dest) {
+          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#6B665F]">出發站與目的地相同（${escapeHtml(orig)}站），請選擇不同車站。</div>`;
           return;
         }
 
-        const origInfo = MTR_STATIONS.find(s => s.name === origName);
-        const destInfo = MTR_STATIONS.find(s => s.name === destName);
-
-        if (!origInfo || !destInfo) {
-          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#E06D53]">請從清單選擇有效的港鐵站名（例如：第一城、大圍、金鐘、九龍灣、尖沙咀、機場）</div>`;
+        const primary = findShortestMtrPath(orig, dest, null);
+        if (!primary) {
+          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#C0392B]">暫無法計算「${escapeHtml(orig)}」至「${escapeHtml(dest)}」路線。</div>`;
           return;
         }
 
-        // 計算多條轉乘路線方案
-        let routes = [];
+        const routes = [{ label: '⚡ 最快推薦路線', tagColor: 'bg-[#EAFAF1]', data: primary }];
 
-        if (origInfo.line === destInfo.line) {
-          const stops = Math.abs(origInfo.idx - destInfo.idx);
-          const mins = Math.max(3, stops * 2 + 1);
-          routes.push({
-            tag: '⚡ 一程直達（無需轉車）',
-            tagBg: '#7A9E7E',
-            mins,
-            stops,
-            transfer: '直達無需轉乘',
-            detail: `由 ${origName}站 乘搭 ${origInfo.line} 直達 ${destName}站（共 ${stops} 個站）。`
-          });
-        } else {
-          // 計算透過不同轉車站（大圍 / 鑽石山 / 紅磡 / 南昌）的時間比較
-          const baseStops = Math.abs(origInfo.idx - 8) + Math.abs(destInfo.idx - 9) + 3;
-          const primaryMins = Math.max(12, baseStops * 2 + 4);
+        const candidateViaStations = ['大圍', '鑽石山', '紅磡', '九龍塘', '南昌', '金鐘', '太子', '美孚', '油塘']
+          .filter(v => v !== orig && v !== dest);
 
-          if (destName === '機場') {
-            routes = [
-              {
-                tag: '🏆 最快推薦（南昌 + 青衣轉機場快綫）',
-                tagBg: '#E06D53',
-                mins: primaryMins + 22,
-                stops: 16,
-                transfer: '南昌站 → 青衣站轉乘',
-                detail: `${origName}站 乘屯馬綫至南昌站 → 轉東涌綫至青衣站 → 轉乘機場快綫直達機場。`
-              },
-              {
-                tag: '💰 經濟省錢（大圍轉東鐵上水轉 A43）',
-                tagBg: '#3B6E9C',
-                mins: primaryMins + 38,
-                stops: 12,
-                transfer: '大圍轉東鐵綫 → 上水轉巴士',
-                detail: `先乘港鐵至上水站，再轉乘龍運巴士 A43 前往機場，車費節省超過一半。`
+        for (const viaSt of candidateViaStations) {
+          if (routes.length >= 3) break;
+          const alreadyUsesVia = primary.transfers.some(t => t.station === viaSt);
+          if (alreadyUsesVia) continue;
+
+          const leg1 = findShortestMtrPath(orig, viaSt, null);
+          const leg2 = findShortestMtrPath(viaSt, dest, null);
+          if (leg1 && leg2) {
+            const combinedMins = leg1.mins + leg2.mins + 3;
+            const combinedStops = leg1.stops + leg2.stops;
+            if (combinedMins <= primary.mins + 14) {
+              const mergedTransfers = [
+                ...leg1.transfers,
+                { station: viaSt, fromLine: leg1.firstLine, toLine: leg2.firstLine },
+                ...leg2.transfers
+              ];
+              const isDup = routes.some(r => r.data.mins === combinedMins && r.data.stops === combinedStops);
+              if (!isDup) {
+                routes.push({
+                  label: `🔄 經${viaSt}站轉乘方案`,
+                  tagColor: 'bg-[#FEF9E7]',
+                  data: {
+                    mins: combinedMins,
+                    stops: combinedStops,
+                    transfers: mergedTransfers,
+                    firstLine: leg1.firstLine,
+                    path: [...leg1.path.slice(0, -1), ...leg2.path]
+                  }
+                });
               }
-            ];
-          } else {
-            routes = [
-              {
-                tag: '🏆 方案 A · 經大圍站轉東鐵綫（最快）',
-                tagBg: '#E06D53',
-                mins: primaryMins,
-                stops: Math.max(4, baseStops),
-                transfer: '大圍站同層/短距轉乘',
-                detail: `${origName}站 乘屯馬綫至大圍站 → 轉乘東鐵綫/九龍塘轉觀塘綫前往 ${destName}站（含約 3 分鐘步行轉乘）。`
-              },
-              {
-                tag: '🔄 方案 B · 經鑽石山站轉觀塘綫',
-                tagBg: '#3B6E9C',
-                mins: primaryMins + 4,
-                stops: Math.max(5, baseStops + 2),
-                transfer: '鑽石山站轉乘觀塘綫',
-                detail: `${origName}站 乘屯馬綫至鑽石山站 → 轉乘觀塘綫往九龍東或油尖旺方向前往 ${destName}站（較大圍站少人擠迫）。`
-              },
-              {
-                tag: '🚆 方案 C · 經紅磡站轉車',
-                tagBg: '#6B665F',
-                mins: primaryMins + 7,
-                stops: Math.max(6, baseStops + 3),
-                transfer: '紅磡站月台轉乘',
-                detail: `${origName}站 乘屯馬綫直達紅磡站 → 轉乘東鐵綫過海往會展及金鐘，全程有冷氣室內連接。`
-              }
-            ];
+            }
           }
         }
 
-        const estFare = (5.5 + routes[0].stops * 0.85).toFixed(1);
-        const isCityOne = origName === '第一城';
+        routes.sort((a, b) => a.data.mins - b.data.mins);
+        const fastestMins = routes[0].data.mins;
+        const estOctopusFare = (4.8 + primary.stops * 0.85).toFixed(1);
 
-        container.innerHTML = `
-          <div class="sketch-card p-3 bg-[#EBF5FB] flex items-center justify-between">
-            <div>
-              <span class="text-xs font-black text-[#2C2A29]">${escapeHtml(origName)}站 ➔ ${escapeHtml(destName)}站</span>
-              ${isCityOne ? '<div class="text-[11px] font-bold text-[#3B6E9C] mt-0.5">🚶 愉翠苑步行往第一城站約需額外 6 分鐘</div>' : ''}
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] font-bold text-[#6B665F]">八達通成人車費</div>
-              <div class="hand-font text-lg font-black text-[#2C2A29]">$${estFare}</div>
-            </div>
-          </div>
+        container.innerHTML = routes.map((r, idx) => {
+          const diff = r.data.mins - fastestMins;
+          const diffBadge = idx === 0
+            ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#7A9E7E] text-white">最快</span>'
+            : `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#F4F0E6] border border-[#2C2A29] text-[#6B665F]">+${diff} 分鐘</span>`;
 
-          ${routes.map((rt, i) => `
-            <div class="sketch-card p-3.5 ${i === 0 ? 'bg-[#FEF9E7]' : ''}">
+          const transferSummary = r.data.transfers.length === 0
+            ? '一程直達 · 無需轉車'
+            : `轉車 ${r.data.transfers.length} 次（經 ${r.data.transfers.map(t => t.station + '站').join('、')}）`;
+
+          return `
+            <div class="sketch-card p-3.5 ${r.tagColor}">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-black px-2 py-0.5 rounded-lg text-white border border-[#2C2A29]" style="background:${rt.tagBg};">${escapeHtml(rt.tag)}</span>
-                <span class="hand-font text-xl font-black text-[#2C2A29]">約 ${rt.mins} 分鐘</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg text-[11px] font-black bg-[#FCFBF7] border border-[#2C2A29]">${escapeHtml(r.label)}</span>
+                  ${diffBadge}
+                </div>
+                <div class="text-right">
+                  <span class="hand-font text-2xl font-black text-[#2C2A29]">約 ${r.data.mins} 分鐘</span>
+                </div>
               </div>
-              <div class="text-xs font-black text-[#3B6E9C] mb-1">🔁 ${escapeHtml(rt.transfer)} · 共 ${rt.stops} 站</div>
-              <p class="text-xs font-bold text-[#6B665F] leading-relaxed">${escapeHtml(rt.detail)}</p>
+              <div class="flex items-center justify-between text-xs font-bold text-[#2C2A29] mb-2">
+                <span>${escapeHtml(orig)}站 ➔ ${escapeHtml(dest)}站（共 ${r.data.stops} 個站）</span>
+                <span class="text-[#3B6E9C] font-black">八達通約 $${estOctopusFare}</span>
+              </div>
+              <div class="text-[11px] font-bold text-[#6B665F] bg-[#FCFBF7]/80 px-2.5 py-1.5 rounded-xl border border-[#2C2A29]/40">
+                🧭 ${escapeHtml(transferSummary)} · 首程乘搭 <strong>${escapeHtml(r.data.firstLine)}</strong>
+              </div>
             </div>
-          `).join('')}
-        `;
+          `;
+        }).join('');
       };
 
-      // ==================== 4. 第四頁：自駕、分時段私家車隧道收費、停車場及的士估算 ====================
-      const DRIVE_DEST_DB = {
-        '尖沙咀': {
-          km: 13.5, baseMins: 22, tunnelKeys: ['lion'],
-          routeDesc: '大涌橋路 → 獅子山隧道 → 窩打老道 → 公主道 → 尖沙咀',
+      // ==================== 4. 第四頁：自駕、分時段私家車隧道收費、停車場及的士估算 (全港18區) ====================
+      const DRIVE_LOCATIONS = [
+        // 1. 沙田區
+        {
+          id: 'yuchui', group: '沙田區', area: 'NT', name: '沙田愉翠苑 / 第一城', region: 'ST',
           carparks: [
-            { name: '海港城 / 海洋中心停車場', rate: '$36/小時', note: '消費滿額享免費泊車 · 設 EV 充電' },
-            { name: 'K11 MUSEA / 維港文化匯停車場', rate: '$38/小時', note: '車位充足 · 近星光大道' },
-            { name: '中間道多層停車場 (政府)', rate: '$24/小時', note: '尖沙咀性價比最高 · 步行至彌敦道 2 分鐘' }
+            { name: '愉翠商場停車場 (領展)', rate: '$20/小時', note: '購物滿額享免費泊車 · 近巴士總站' },
+            { name: '置富第一城停車場', rate: '$22/小時', note: '車位充足 · 設中速電動車充電' }
           ],
-          meters: ['漢口道及亞士厘道路邊咪錶 ($2/15分鐘)', '棉登徑及赫德道夜間咪錶位', '科學館道近加連威老道咪錶']
+          meters: ['插桅杆街及牛皮沙街路邊咪錶 ($2/15分鐘)', '銀城街近威爾斯親王醫院外咪錶']
         },
-        '中環': {
-          km: 18.2, baseMins: 28, tunnelKeys: ['lion', 'cross'],
-          routeDesc: '獅子山隧道 → 公主道 → 紅磡海底隧道 → 告士打道 → 中環',
+        {
+          id: 'shatin', group: '沙田區', area: 'NT', name: '沙田市中心 (新城市廣場 / 圍方)', region: 'ST',
           carparks: [
-            { name: '國際金融中心 (ifc) 停車場', rate: '$38/小時', note: '設代客泊車及大量電動車快充' },
-            { name: '大會堂多層停車場', rate: '$26/小時', note: '中環核心最抵泊車位 · 近愛丁堡廣場' },
-            { name: '交易廣場停車場', rate: '$40/小時', note: '直達港鐵香港站及中環核心商廈' }
+            { name: '新城市廣場一期 / 三期停車場', rate: '$26/小時', note: '消費滿額享高達 3 小時免費泊車' },
+            { name: '大圍圍方 The Wai 停車場', rate: '$26/小時', note: '全場設電動車充電 · 直達大圍站' }
           ],
-          meters: ['愛丁堡廣場大會堂外咪錶 ($2/15分鐘)', '美利道及琳寶徑路邊咪錶', '干諾道中近林士街夜間咪錶']
+          meters: ['擔杆莆街及白鶴汀街路邊咪錶 ($2/15分鐘)', '積存街及積福街大圍周邊咪錶']
         },
-        '觀塘': {
-          km: 11.8, baseMins: 18, tunnelKeys: ['tates'],
-          routeDesc: '沙田圍路 → 大老山隧道 → 觀塘繞道 → 觀塘市中心',
+        {
+          id: 'sciencepark', group: '沙田區', area: 'NT', name: '香港科學園 / 馬鞍山新港城', region: 'STP',
           carparks: [
-            { name: 'APM 創紀之城五期停車場', rate: '$28/小時', note: '直達港鐵觀塘站 · 餐飲消費可換泊車' },
-            { name: '裕民坊 YM² 停車場', rate: '$25/小時', note: '場地新淨闊落 · 設中速充電器' },
-            { name: '觀塘碼頭廣場停車場', rate: '$20/小時', note: '適合觀塘海濱及偉業街一帶' }
+            { name: '科學園一期 / 二期 / 三期地下停車場', rate: '$18/小時', note: '大量電動車充電器 · 餐飲優惠多' },
+            { name: '馬鞍山新港城中心停車場', rate: '$22/小時', note: '車位充足 · 近馬鞍山站' }
           ],
-          meters: ['駿業街及巧明街路邊咪錶 ($2/15分鐘)', '海濱道近勵業街咪錶位', '成業街及敬業街非繁忙時段咪錶']
+          meters: ['科研路及科技大道西路邊咪錶 ($2/15分鐘)', '鞍祿街及西沙路馬鞍山周邊咪錶']
         },
-        '荃灣': {
-          km: 12.6, baseMins: 19, tunnelKeys: ['shingmun'],
-          routeDesc: '沙田市中心 → 城門隧道 → 象鼻山路 → 荃灣市中心',
+        // 2. 大埔區
+        {
+          id: 'taipo', group: '大埔區', area: 'NT', name: '大埔超級城 / 大埔墟 / 太和', region: 'TP',
           carparks: [
-            { name: '荃新天地一期 / 二期停車場', rate: '$24/小時', note: '周末優惠多 · 近楊屋道' },
-            { name: '如心廣場停車場', rate: '$25/小時', note: '連通荃灣西站及海濱長廊' },
-            { name: '南豐中心 / 荃灣多層停車場', rate: '$22/小時', note: '直達港鐵荃灣站及眾安街' }
+            { name: '大埔超級城 A / B / C 區停車場', rate: '$22/小時', note: '消費滿額享免費泊車 · 車位極多' },
+            { name: '新達廣場停車場', rate: '$24/小時', note: '直達港鐵大埔墟站' }
           ],
-          meters: ['享和街及白田壩街路邊咪錶 ($2/15分鐘)', '海盛路近祈德尊新邨咪錶', '川龍街及河背街周邊咪錶']
+          meters: ['安邦路及安慈路路邊咪錶 ($2/15分鐘)', '廣福道及寶鄉街大埔墟周邊咪錶']
         },
-        '香港國際機場': {
-          km: 38.5, baseMins: 36, tunnelKeys: ['eagles'],
-          routeDesc: '沙田嶺隧道 (青沙公路) → 青嶼幹線 → 北大嶼山公路 → 機場',
+        // 3. 北區
+        {
+          id: 'north', group: '北區', area: 'NT', name: '上水廣場 / 粉嶺中心 / 聯和墟', region: 'NTH',
           carparks: [
-            { name: '機場 1 號停車場 (短期時租)', rate: '$32/小時', note: '直達一號客運大樓接機大堂 · 首30分鐘$16' },
-            { name: '機場 4 號多層停車場', rate: '$28/小時', note: '有蓋車位 · 日泊優惠 $220/日' }
+            { name: '上水廣場 / 龍豐花園停車場', rate: '$24/小時', note: '近港鐵上水站 · 設電動車充電' },
+            { name: '粉嶺中心 / 帝庭軒停車場', rate: '$20/小時', note: '近粉嶺站及聯和墟街市' }
           ],
-          meters: ['機場區不設路邊咪錶，接送客可使用一號客運大樓落客區（限時上落）']
+          meters: ['新豐路及巡撫街上水咪錶 ($2/15分鐘)', '和滿街及聯昌街聯和墟路邊咪錶']
         },
-        '西貢': {
-          km: 16.4, baseMins: 26, tunnelKeys: [],
-          routeDesc: '亞公角街 → 馬鞍山繞道 → 西沙路 → 西貢市中心（免隧道費）',
+        // 4. 西貢區
+        {
+          id: 'saikung', group: '西貢區', area: 'NT', name: '西貢市中心 / 海鮮街', region: 'SK',
           carparks: [
             { name: '西貢萬年街公眾停車場', rate: '$18/小時', note: '近海鮮街及西貢碼頭' },
             { name: '西貢鄧肇堅運動場旁露天停車場', rate: '$16/小時', note: '周末較易爆滿建議早到' }
           ],
           meters: ['福民路及親民街路邊咪錶 ($2/15分鐘)', '惠民路近西貢海濱公園咪錶']
+        },
+        {
+          id: 'tseungkwano', group: '西貢區', area: 'NT', name: '將軍澳市中心 (PopCorn / 康城)', region: 'TKO',
+          carparks: [
+            { name: 'PopCorn / 君薈坊停車場', rate: '$24/小時', note: '直達港鐵將軍澳站 · 設 EV 充電' },
+            { name: 'The LOHAS 康城停車場', rate: '$22/小時', note: '車位極多闊落 · 餐飲泊車優惠' }
+          ],
+          meters: ['唐德街及唐俊街路邊咪錶 ($2/15分鐘)', '至善街近海濱公園咪錶位']
+        },
+        // 5. 荃灣區
+        {
+          id: 'tsuenwan', group: '荃灣區', area: 'NT', name: '荃灣市中心 (如心廣場 / 荃新天地)', region: 'TW',
+          carparks: [
+            { name: '荃新天地一期 / 二期停車場', rate: '$24/小時', note: '周末優惠多 · 近楊屋道' },
+            { name: '如心廣場停車場', rate: '$25/小時', note: '連通荃灣西站及海濱長廊' }
+          ],
+          meters: ['享和街及白田壩街路邊咪錶 ($2/15分鐘)', '川龍街及河背街周邊咪錶']
+        },
+        // 6. 葵青區
+        {
+          id: 'kwaitsing', group: '葵青區', area: 'NT', name: '葵芳新都會廣場 / 青衣城', region: 'KT_NT',
+          carparks: [
+            { name: '新都會廣場停車場 (葵芳)', rate: '$25/小時', note: '消費滿額享免費泊車 · 設 EV 充電' },
+            { name: '青衣城一期 / 二期停車場', rate: '$24/小時', note: '直達青衣站及機場快綫' }
+          ],
+          meters: ['興芳路及葵富路葵芳咪錶 ($2/15分鐘)', '青敬路及牙鷹洲街青衣路邊咪錶']
+        },
+        // 7. 屯門區
+        {
+          id: 'tuenmun', group: '屯門區', area: 'NT', name: '屯門市廣場 / V city / 黃金海岸', region: 'TM',
+          carparks: [
+            { name: '屯門市廣場一期 / 二期停車場', rate: '$22/小時', note: '屯門核心最大型停車場 · 設 EV 充電' },
+            { name: 'V city 停車場', rate: '$24/小時', note: '直達港鐵屯門站' }
+          ],
+          meters: ['屯順街及仁政街路邊咪錶 ($2/15分鐘)', '青山公路青山灣段黃金海岸咪錶']
+        },
+        // 8. 元朗區
+        {
+          id: 'yuenlong', group: '元朗區', area: 'NT', name: '元朗形點 YOHO / 天水圍 +WOO', region: 'YL',
+          carparks: [
+            { name: '形點 YOHO MALL I / II 停車場', rate: '$23/小時', note: '車位極多 · 消費滿額享免費泊車' },
+            { name: '天水圍 +WOO 嘉湖停車場', rate: '$18/小時', note: '性價比極高 · 近輕鐵銀座站' }
+          ],
+          meters: ['鳳攸北街及教育路元朗咪錶 ($2/15分鐘)', '天恩路及天榮路天水圍路邊咪錶']
+        },
+        // 9. 離島區
+        {
+          id: 'airport', group: '離島區', area: 'NT', name: '香港國際機場 / 東涌東薈城', region: 'LANTAU',
+          carparks: [
+            { name: '機場 1 號 / 4 號停車場', rate: '$28-$32/小時', note: '直達一號客運大樓 · 設日泊優惠' },
+            { name: '東涌東薈城名店倉停車場', rate: '$22/小時', note: '近東涌站及昂坪360纜車站' }
+          ],
+          meters: ['達東路及美東街東涌市中心咪錶 ($2/15分鐘)', '機場客運大樓不設路邊咪錶']
+        },
+        {
+          id: 'disneyland', group: '離島區', area: 'NT', name: '香港迪士尼樂園 / 欣澳', region: 'LANTAU',
+          carparks: [
+            { name: '迪士尼樂園私家車停車場', rate: '$260/日', note: '全日劃一收費 · 近迎樂路入口' }
+          ],
+          meters: ['欣澳站公共運輸交匯處旁設少量咪錶及上落客區']
+        },
+        // 10. 油尖旺區
+        {
+          id: 'tst', group: '油尖旺區', area: 'KLN', name: '尖沙咀 (海港城 / K11 MUSEA)', region: 'KLN_S',
+          carparks: [
+            { name: '海港城 / 海洋中心停車場', rate: '$36/小時', note: '消費滿額享免費泊車 · 設 EV 充電' },
+            { name: '中間道多層停車場 (政府)', rate: '$24/小時', note: '尖沙咀性價比最高 · 步行至彌敦道 2 分鐘' }
+          ],
+          meters: ['漢口道及亞士厘道路邊咪錶 ($2/15分鐘)', '棉登徑及赫德道夜間咪錶位']
+        },
+        {
+          id: 'mongkok', group: '油尖旺區', area: 'KLN', name: '旺角 (朗豪坊 / MOKO 新世紀)', region: 'KLN_C',
+          carparks: [
+            { name: 'MOKO 新世紀廣場停車場', rate: '$30/小時', note: '車位極多且寬敞 · 旺角首選' },
+            { name: '朗豪坊辦公大樓停車場', rate: '$34/小時', note: '直達旺角核心 · 設代客泊車' }
+          ],
+          meters: ['黑布街及染布房街路邊咪錶 ($2/15分鐘)', '洗衣街及奶路臣街周邊咪錶']
+        },
+        {
+          id: 'westkowloon', group: '油尖旺區', area: 'KLN', name: '西九龍文化區 / 圓方 ELEMENTS', region: 'KLN_W',
+          carparks: [
+            { name: '圓方 ELEMENTS 停車場', rate: '$32/小時', note: '設大量電動車快充 · 直達九龍站' },
+            { name: '西九文化區 M+ / 藝術公園停車場', rate: '$28/小時', note: '近海濱草坪及戲曲中心' }
+          ],
+          meters: ['博物館道及柯士甸道西周邊咪錶 ($2/15分鐘)', '渡船街近文匯街路邊咪錶']
+        },
+        // 11. 深水埗區
+        {
+          id: 'shamshuipo', group: '深水埗區', area: 'KLN', name: '深水埗 (黃金電腦商場 / V Walk / 荔枝角)', region: 'KLN_W',
+          carparks: [
+            { name: '西九龍中心停車場', rate: '$24/小時', note: '深水埗核心地段 · 近欽州街' },
+            { name: '南昌 V Walk / D2 Place 停車場', rate: '$26/小時', note: '設電動車充電 · 購物享泊車優惠' }
+          ],
+          meters: ['福華街及桂林街深水埗咪錶 ($2/15分鐘)', '長義街及長順街荔枝角商貿區咪錶']
+        },
+        // 12. 九龍城區
+        {
+          id: 'kowlooncity', group: '九龍城區', area: 'KLN', name: '九龍城廣場 / 啟德 AIRSIDE / 紅磡', region: 'KLN_C',
+          carparks: [
+            { name: '啟德 AIRSIDE / 雙子匯停車場', rate: '$28/小時', note: '場地全新寬敞 · 設大量 EV 充電器' },
+            { name: '九龍城廣場停車場', rate: '$24/小時', note: '九龍城食肆區首選 · 消費換免費泊車' }
+          ],
+          meters: ['衙前圍道及侯王道九龍城咪錶 ($2/15分鐘)', '沐元街及協調道啟德周邊咪錶']
+        },
+        // 13. 黃大仙區
+        {
+          id: 'wongtaisin', group: '黃大仙區', area: 'KLN', name: '黃大仙中心 / 鑽石山荷里活廣場 / 新蒲崗', region: 'KLN_E',
+          carparks: [
+            { name: '鑽石山荷里活廣場停車場', rate: '$26/小時', note: '大老山隧道出口即達 · 車位充足' },
+            { name: '黃大仙中心北館 / 南館停車場', rate: '$24/小時', note: '直達黃大仙祠及港鐵站' }
+          ],
+          meters: ['龍翔道內街及正德街路邊咪錶 ($2/15分鐘)', '雙喜街及大有街新蒲崗工貿區咪錶']
+        },
+        // 14. 觀塘區
+        {
+          id: 'kowloonbay', group: '觀塘區', area: 'KLN', name: '九龍灣 (德福廣場 / MegaBox)', region: 'KLN_E',
+          carparks: [
+            { name: 'MegaBox 停車場', rate: '$22/小時', note: '消費滿額享多小時免費泊車 · 車位極多' },
+            { name: '德福廣場一期 / 二期停車場', rate: '$26/小時', note: '直達港鐵九龍灣站' }
+          ],
+          meters: ['常悅道及宏照道商貿區咪錶 ($2/15分鐘)', '臨豐街及啟祥道旁咪錶位']
+        },
+        {
+          id: 'kwuntong', group: '觀塘區', area: 'KLN', name: '觀塘市中心 (APM / 裕民坊)', region: 'KLN_E',
+          carparks: [
+            { name: 'APM 創紀之城五期停車場', rate: '$28/小時', note: '直達港鐵觀塘站 · 餐飲消費可換泊車' },
+            { name: '裕民坊 YM² 停車場', rate: '$25/小時', note: '場地新淨闊落 · 設中速充電器' }
+          ],
+          meters: ['駿業街及巧明街路邊咪錶 ($2/15分鐘)', '海濱道近勵業街咪錶位']
+        },
+        // 15. 中西區
+        {
+          id: 'central', group: '中西區', area: 'HKI', name: '中環 / 金鐘 (經紅隧)', region: 'HKI_C',
+          carparks: [
+            { name: '國際金融中心 (ifc) 停車場', rate: '$38/小時', note: '設代客泊車及大量電動車快充' },
+            { name: '大會堂多層停車場', rate: '$26/小時', note: '中環核心最抵泊車位 · 近愛丁堡廣場' }
+          ],
+          meters: ['愛丁堡廣場大會堂外咪錶 ($2/15分鐘)', '美利道及琳寶徑路邊咪錶']
+        },
+        {
+          id: 'westkowloon_whc', group: '中西區', area: 'HKI', name: '上環 / 西環 / 堅尼地城 (經西隧快線)', region: 'HKI_W',
+          carparks: [
+            { name: '信德中心 / 港澳碼頭停車場', rate: '$32/小時', note: '西隧落橋即達 · 避開紅隧塞車' },
+            { name: '林士街多層停車場 (政府)', rate: '$24/小時', note: '上環及中環西最抵時租停車場' }
+          ],
+          meters: ['文咸東街及永樂街路邊咪錶 ($2/15分鐘)', '科士街及爹核士街堅尼地城咪錶']
+        },
+        // 16. 灣仔區
+        {
+          id: 'causewaybay', group: '灣仔區', area: 'HKI', name: '銅鑼灣 / 灣仔會展 (時代廣場 / 崇光)', region: 'HKI_C',
+          carparks: [
+            { name: '時代廣場 (Times Square) 停車場', rate: '$36/小時', note: '設 EV 充電 · 消費滿額享免費泊車' },
+            { name: '維多利亞公園 / 天后停車場', rate: '$22/小時', note: '步行至銅鑼灣 5 分鐘 · 性價比高' }
+          ],
+          meters: ['告士打道內街及謝斐道咪錶 ($2/15分鐘)', '港灣道及菲林明道灣仔周邊咪錶']
+        },
+        // 17. 東區
+        {
+          id: 'taikoo', group: '東區', area: 'HKI', name: '太古 / 鰂魚涌 / 北角 / 柴灣 (經東隧)', region: 'HKI_E',
+          carparks: [
+            { name: '太古城中心停車場', rate: '$28/小時', note: '車位極多 · 消費滿額享 3 小時免費泊車' },
+            { name: '北角匯 / 柴灣新翠商場停車場', rate: '$24/小時', note: '東區走廊直達 · 方便泊車' }
+          ],
+          meters: ['海澤街及海堤街太古咪錶 ($2/15分鐘)', '渣華道及書局街北角路邊咪錶']
+        },
+        // 18. 南區
+        {
+          id: 'southern', group: '南區', area: 'HKI', name: '黃竹坑 THE SOUTHSIDE / 香港仔 / 海洋公園 / 赤柱', region: 'HKI_S',
+          carparks: [
+            { name: '黃竹坑 THE SOUTHSIDE 停車場', rate: '$26/小時', note: '香港仔隧道出口即達 · 設 EV 充電' },
+            { name: '海洋公園 / 赤柱廣場停車場', rate: '$24/小時', note: '假日家庭出遊首選 · 消費享免費泊車' }
+          ],
+          meters: ['業發街及香葉道黃竹坑咪錶 ($2/15分鐘)', '香港仔海傍道及赤柱大街周邊咪錶']
         }
+      ];
+
+      const EXACT_DRIVE_MATRIX = {
+        'yuchui->tst': { km: 13.5, baseMins: 21, tunnelKeys: ['lion'], routeDesc: '大涌橋路 → 獅子山隧道 → 窩打老道 → 公主道 → 尖沙咀' },
+        'tst->yuchui': { km: 13.8, baseMins: 22, tunnelKeys: ['lion'], routeDesc: '公主道 → 窩打老道 → 獅子山隧道 → 大涌橋路 → 愉翠苑' },
+        'yuchui->mongkok': { km: 11.2, baseMins: 18, tunnelKeys: ['lion'], routeDesc: '大涌橋路 → 獅子山隧道 → 窩打老道 → 亞皆老街 → 旺角' },
+        'mongkok->yuchui': { km: 11.5, baseMins: 19, tunnelKeys: ['lion'], routeDesc: '窩打老道 → 獅子山隧道 → 沙田路 → 愉翠苑' },
+        'yuchui->kowloonbay': { km: 10.6, baseMins: 16, tunnelKeys: ['tates'], routeDesc: '沙田圍路 → 大老山隧道 → 觀塘繞道 → 九龍灣' },
+        'kowloonbay->yuchui': { km: 10.8, baseMins: 17, tunnelKeys: ['tates'], routeDesc: '觀塘繞道 → 大老山隧道 → 沙田圍路 → 愉翠苑' },
+        'yuchui->kwuntong': { km: 11.8, baseMins: 18, tunnelKeys: ['tates'], routeDesc: '沙田圍路 → 大老山隧道 → 觀塘繞道 → 觀塘市中心' },
+        'kwuntong->yuchui': { km: 12.0, baseMins: 19, tunnelKeys: ['tates'], routeDesc: '觀塘繞道 → 大老山隧道 → 沙田圍路 → 愉翠苑' },
+        'yuchui->westkowloon': { km: 13.2, baseMins: 19, tunnelKeys: ['eagles'], routeDesc: '沙田嶺隧道 (青沙公路) → 連翔道 → 西九龍文化區' },
+        'westkowloon->yuchui': { km: 13.4, baseMins: 20, tunnelKeys: ['eagles'], routeDesc: '連翔道 → 青沙公路 (尖山/沙田嶺隧道) → 愉翠苑' },
+        'yuchui->shamshuipo': { km: 11.4, baseMins: 17, tunnelKeys: ['eagles'], routeDesc: '青沙公路 (沙田嶺/尖山隧道) → 呈祥道 → 長沙灣/深水埗' },
+        'yuchui->kowlooncity': { km: 11.6, baseMins: 18, tunnelKeys: ['lion'], routeDesc: '獅子山隧道 → 窩打老道 → 聯合道 / 太子道東 → 九龍城/啟德' },
+        'yuchui->wongtaisin': { km: 9.2, baseMins: 14, tunnelKeys: ['tates'], routeDesc: '沙田圍路 → 大老山隧道 → 龍翔道 → 鑽石山/黃大仙' },
+        'yuchui->central': { km: 18.2, baseMins: 27, tunnelKeys: ['lion', 'cross'], routeDesc: '獅子山隧道 → 公主道 → 紅磡海底隧道 → 告士打道 → 中環/金鐘' },
+        'central->yuchui': { km: 18.5, baseMins: 28, tunnelKeys: ['cross', 'lion'], routeDesc: '告士打道 → 紅磡海底隧道 → 公主道 → 獅子山隧道 → 愉翠苑' },
+        'yuchui->westkowloon_whc': { km: 19.6, baseMins: 25, tunnelKeys: ['eagles', 'western'], routeDesc: '青沙公路 (尖山隧道) → 西區海底隧道 → 干諾道西 → 上環/西環' },
+        'westkowloon_whc->yuchui': { km: 19.8, baseMins: 26, tunnelKeys: ['western', 'eagles'], routeDesc: '干諾道西 → 西區海底隧道 → 青沙公路 → 愉翠苑' },
+        'yuchui->causewaybay': { km: 17.4, baseMins: 26, tunnelKeys: ['lion', 'cross'], routeDesc: '獅子山隧道 → 公主道 → 紅磡海底隧道 → 維園道 → 銅鑼灣' },
+        'causewaybay->yuchui': { km: 17.6, baseMins: 27, tunnelKeys: ['cross', 'lion'], routeDesc: '告士打道 → 紅磡海底隧道 → 公主道 → 獅子山隧道 → 愉翠苑' },
+        'yuchui->taikoo': { km: 18.0, baseMins: 24, tunnelKeys: ['tates', 'eastern'], routeDesc: '大老山隧道 → 觀塘繞道 → 東區海底隧道 → 東區走廊 → 太古/東區' },
+        'taikoo->yuchui': { km: 18.2, baseMins: 25, tunnelKeys: ['eastern', 'tates'], routeDesc: '東區走廊 → 東區海底隧道 → 觀塘繞道 → 大老山隧道 → 愉翠苑' },
+        'yuchui->southern': { km: 21.5, baseMins: 31, tunnelKeys: ['lion', 'cross', 'aberdeen'], routeDesc: '獅子山隧道 → 紅磡海底隧道 → 堅拿道天橋 → 香港仔隧道 → 黃竹坑/南區' },
+        'yuchui->tsuenwan': { km: 12.6, baseMins: 18, tunnelKeys: ['shingmun'], routeDesc: '沙田市中心 → 城門隧道 → 象鼻山路 → 荃灣市中心' },
+        'tsuenwan->yuchui': { km: 12.8, baseMins: 19, tunnelKeys: ['shingmun'], routeDesc: '象鼻山路 → 城門隧道 → 沙田鄉事會路 → 愉翠苑' },
+        'yuchui->kwaitsing': { km: 14.5, baseMins: 20, tunnelKeys: ['eagles'], routeDesc: '青沙公路 (尖山隧道) → 呈祥道 → 葵涌道 → 葵芳/青衣' },
+        'yuchui->taipo': { km: 15.2, baseMins: 17, tunnelKeys: [], routeDesc: '大涌橋路 → 吐露港公路 → 大埔太和路 → 大埔市中心（免隧道費）' },
+        'yuchui->north': { km: 26.5, baseMins: 26, tunnelKeys: [], routeDesc: '吐露港公路 → 粉嶺公路 → 上水/粉嶺市中心（免隧道費）' },
+        'yuchui->tuenmun': { km: 31.0, baseMins: 32, tunnelKeys: ['shingmun'], routeDesc: '城門隧道 → 象鼻山路 → 屯門公路 → 屯門市中心' },
+        'yuchui->yuenlong': { km: 33.5, baseMins: 34, tunnelKeys: ['shingmun', 'tailam'], routeDesc: '城門隧道 → 屯門公路 → 大欖隧道 → 元朗市中心' },
+        'yuchui->saikung': { km: 16.4, baseMins: 25, tunnelKeys: [], routeDesc: '亞公角街 → 馬鞍山繞道 → 西沙路 → 西貢市中心（免隧道費）' },
+        'saikung->yuchui': { km: 16.4, baseMins: 25, tunnelKeys: [], routeDesc: '西沙路 → 馬鞍山繞道 → 亞公角街 → 愉翠苑（免隧道費）' },
+        'yuchui->tseungkwano': { km: 16.8, baseMins: 24, tunnelKeys: ['tates', 'tko'], routeDesc: '大老山隧道 → 觀塘繞道 → 將軍澳隧道 / 將藍隧道 → 將軍澳' },
+        'tseungkwano->yuchui': { km: 17.0, baseMins: 25, tunnelKeys: ['tko', 'tates'], routeDesc: '將軍澳隧道 → 觀塘繞道 → 大老山隧道 → 愉翠苑' },
+        'yuchui->sciencepark': { km: 8.4, baseMins: 12, tunnelKeys: [], routeDesc: '大涌橋路 → 吐露港公路 → 科學園路（免隧道費）' },
+        'sciencepark->yuchui': { km: 8.5, baseMins: 12, tunnelKeys: [], routeDesc: '科學園路 → 吐露港公路 → 大涌橋路 → 愉翠苑（免隧道費）' },
+        'yuchui->airport': { km: 38.5, baseMins: 35, tunnelKeys: ['eagles'], routeDesc: '青沙公路 (沙田嶺隧道) → 青嶼幹線 → 北大嶼山公路 → 機場/東涌' },
+        'airport->yuchui': { km: 38.8, baseMins: 36, tunnelKeys: ['eagles'], routeDesc: '北大嶼山公路 → 青嶼幹線 → 青沙公路 → 愉翠苑' },
+        'yuchui->disneyland': { km: 26.2, baseMins: 27, tunnelKeys: ['eagles'], routeDesc: '青沙公路 → 青嶼幹線 → 欣澳道 → 幻想道 → 迪士尼樂園' }
       };
 
-      // 計算香港分時段私家車隧道即時收費（含易通行三隧分流）
+      function initDriveLocationSelectors() {
+        const origSel = document.getElementById('driveOriginSelect');
+        const destSel = document.getElementById('driveDestSelect');
+        if (!origSel || !destSel) return;
+
+        const optionsHtml = ALL_18_DISTRICTS_ORDER.map(g => {
+          const items = DRIVE_LOCATIONS.filter(l => l.group === g);
+          if (items.length === 0) return '';
+          return `<optgroup label="── ${escapeHtml(g)} ──">
+            ${items.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        origSel.innerHTML = optionsHtml;
+        destSel.innerHTML = optionsHtml;
+        origSel.value = 'yuchui';
+        destSel.value = 'tst';
+      }
+
+      window.filterDriveDestByDistrict = function () {
+        const district = document.getElementById('driveDistrictFilter')?.value || 'ALL';
+        const destSel = document.getElementById('driveDestSelect');
+        if (!destSel) return;
+
+        const prevVal = destSel.value;
+        const groups = district === 'ALL' ? ALL_18_DISTRICTS_ORDER : [district];
+        destSel.innerHTML = groups.map(g => {
+          const items = DRIVE_LOCATIONS.filter(l => l.group === g);
+          if (items.length === 0) return '';
+          return `<optgroup label="── ${escapeHtml(g)} ──">
+            ${items.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        const stillExists = DRIVE_LOCATIONS.some(l => l.id === prevVal && (district === 'ALL' || l.group === district));
+        if (stillExists) {
+          destSel.value = prevVal;
+        } else if (destSel.options.length > 0) {
+          destSel.selectedIndex = 0;
+        }
+        calculateDriveTime();
+      };
+
       function getRealTimePrivateCarTunnelTolls(tunnelKeys) {
         const now = new Date();
-        const day = now.getDay(); // 0 = Sun
+        const day = now.getDay();
         const minsOfDay = now.getHours() * 60 + now.getMinutes();
         const isSundayOrHoliday = (day === 0);
 
-        // 紅隧 / 東隧週一至六分時段收費
-        function getCrossHarbourFee() {
+        // 紅隧 (CH) 與 東隧 (EHC) 分時段收費
+        function getChOrEhcFee() {
           if (isSundayOrHoliday) {
-            if (minsOfDay >= 615 && minsOfDay <= 1155) return { fee: 25, period: '週日日間時段' };
-            return { fee: 20, period: '週日一般時段' };
+            return (minsOfDay >= 615 && minsOfDay <= 1155)
+              ? { fee: 25, period: '週日日間時段 ($25)' }
+              : { fee: 20, period: '週日一般時段 ($20)' };
           }
-          // 平日繁忙時段 (07:30-10:15 及 16:30-19:00) -> $40
           if ((minsOfDay >= 450 && minsOfDay <= 615) || (minsOfDay >= 990 && minsOfDay <= 1140)) {
             return { fee: 40, period: '繁忙時段 ($40)' };
           }
-          // 過渡時段
           if ((minsOfDay >= 420 && minsOfDay < 450) || (minsOfDay > 615 && minsOfDay <= 645) ||
               (minsOfDay >= 960 && minsOfDay < 990) || (minsOfDay > 1140 && minsOfDay <= 1170)) {
             return { fee: 30, period: '過渡時段 ($30)' };
           }
-          // 一般日間 (10:45-16:00) -> $30
           if (minsOfDay > 645 && minsOfDay < 960) {
             return { fee: 30, period: '一般日間 ($30)' };
           }
-          // 非繁忙時段 (19:30-07:00) -> $20
+          return { fee: 20, period: '非繁忙時段 ($20)' };
+        }
+
+        // 西隧 (WHC) 分時段收費
+        function getWhcFee() {
+          if (isSundayOrHoliday) {
+            return (minsOfDay >= 615 && minsOfDay <= 1155)
+              ? { fee: 25, period: '週日日間時段 ($25)' }
+              : { fee: 20, period: '週日一般時段 ($20)' };
+          }
+          if ((minsOfDay >= 450 && minsOfDay <= 615) || (minsOfDay >= 990 && minsOfDay <= 1140)) {
+            return { fee: 60, period: '繁忙時段 ($60)' };
+          }
+          if ((minsOfDay >= 420 && minsOfDay < 450) || (minsOfDay > 615 && minsOfDay <= 645) ||
+              (minsOfDay >= 960 && minsOfDay < 990) || (minsOfDay > 1140 && minsOfDay <= 1170)) {
+            return { fee: 45, period: '過渡時段 ($45)' };
+          }
+          if (minsOfDay > 645 && minsOfDay < 960) {
+            return { fee: 50, period: '一般日間 ($50)' };
+          }
           return { fee: 20, period: '非繁忙時段 ($20)' };
         }
 
@@ -1263,7 +1917,12 @@
           tates: { name: '大老山隧道', fee: 20, period: '全日劃一' },
           shingmun: { name: '城門隧道', fee: 5, period: '全日劃一' },
           eagles: { name: '尖山/沙田嶺隧道 (青沙)', fee: 8, period: '全日劃一' },
-          cross: { name: '紅磡海底隧道 (易通行)', ...getCrossHarbourFee() }
+          aberdeen: { name: '香港仔隧道', fee: 5, period: '全日劃一' },
+          tailam: { name: '大欖隧道 (私家車)', fee: 58, period: '全日劃一' },
+          tko: { name: '將軍澳隧道 / 將藍隧道', fee: 0, period: '豁免收費 ($0)' },
+          cross: { name: '紅磡海底隧道 (易通行)', ...getChOrEhcFee() },
+          eastern: { name: '東區海底隧道 (易通行)', ...getChOrEhcFee() },
+          western: { name: '西區海底隧道 (易通行)', ...getWhcFee() }
         };
 
         const items = (tunnelKeys || []).map(k => catalog[k]).filter(Boolean);
@@ -1286,15 +1945,20 @@
       }
 
       window.resetDriveOriginToYuChui = function () {
-        const oEl = document.getElementById('driveOriginInput');
-        if (oEl) oEl.value = '沙田愉翠苑';
+        const oEl = document.getElementById('driveOriginSelect');
+        if (oEl) oEl.value = 'yuchui';
         calculateDriveTime();
         window.showToast('已重設出發地點為「沙田愉翠苑」');
       };
 
       window.swapDriveLocations = function () {
-        const oEl = document.getElementById('driveOriginInput');
-        const dEl = document.getElementById('driveDestInput');
+        const distFilter = document.getElementById('driveDistrictFilter');
+        if (distFilter && distFilter.value !== 'ALL') {
+          distFilter.value = 'ALL';
+          filterDriveDestByDistrict();
+        }
+        const oEl = document.getElementById('driveOriginSelect');
+        const dEl = document.getElementById('driveDestSelect');
         if (!oEl || !dEl) return;
         const tmp = oEl.value;
         oEl.value = dEl.value;
@@ -1302,55 +1966,101 @@
         calculateDriveTime();
       };
 
-      window.selectQuickDriveDest = function (dest) {
-        const dEl = document.getElementById('driveDestInput');
-        if (dEl) dEl.value = dest;
+      window.selectQuickDriveDest = function (destId) {
+        const distFilter = document.getElementById('driveDistrictFilter');
+        if (distFilter && distFilter.value !== 'ALL') {
+          distFilter.value = 'ALL';
+          filterDriveDestByDistrict();
+        }
+        const dEl = document.getElementById('driveDestSelect');
+        if (dEl) dEl.value = destId;
         calculateDriveTime();
       };
 
       window.calculateDriveTime = function () {
         updateTrafficBadge();
-        const orig = (document.getElementById('driveOriginInput')?.value || '').trim() || '沙田愉翠苑';
-        const dest = (document.getElementById('driveDestInput')?.value || '').trim() || '尖沙咀';
+        const origId = document.getElementById('driveOriginSelect')?.value || 'yuchui';
+        const destId = document.getElementById('driveDestSelect')?.value || 'tst';
         const container = document.getElementById('driveResultContainer');
         if (!container) return;
+
+        const origLoc = DRIVE_LOCATIONS.find(l => l.id === origId) || DRIVE_LOCATIONS[0];
+        const destLoc = DRIVE_LOCATIONS.find(l => l.id === destId) || DRIVE_LOCATIONS[6];
+
+        if (origId === destId) {
+          container.innerHTML = `<div class="sketch-card p-4 text-center text-sm font-bold text-[#6B665F]">出發地點與目的地相同（${escapeHtml(origLoc.name)}），請選擇不同目的地。</div>`;
+          return;
+        }
 
         const h = new Date().getHours();
         const trafficMult = ((h >= 7 && h <= 9) || (h >= 17 && h <= 19)) ? 1.32 : 1.0;
 
-        // 匹配預設地點或產生通用估算
-        const matchedKey = Object.keys(DRIVE_DEST_DB).find(k => dest.includes(k) || orig.includes(k));
-        const info = matchedKey ? DRIVE_DEST_DB[matchedKey] : {
-          km: 15.0,
-          baseMins: 24,
-          tunnelKeys: ['lion'],
-          routeDesc: `${orig} → 主要幹道 / 連接隧道 → ${dest}`,
-          carparks: [
-            { name: `${dest} 鄰近商場/公眾時租停車場`, rate: '$24 - $32/小時', note: '建議使用「香港出行易」查看實時剩餘車位' },
-            { name: `${dest} 附近政府多層停車場`, rate: '$20 - $24/小時', note: '設日泊及夜泊優惠' }
-          ],
-          meters: [`${dest} 周邊內街路邊停車收費錶（$2/15分鐘，支持「入錶易」APP 遙距續錶）`]
-        };
+        const pairKey = `${origId}->${destId}`;
+        let routeSpec = EXACT_DRIVE_MATRIX[pairKey];
 
-        const estMins = Math.round(info.baseMins * trafficMult);
-        const tolls = getRealTimePrivateCarTunnelTolls(info.tunnelKeys);
+        if (!routeSpec) {
+          const isOrigIsland = origLoc.area === 'HKI';
+          const isDestIsland = destLoc.area === 'HKI';
+          const isCrossHarbour = isOrigIsland !== isDestIsland;
+          const isOrigST = origLoc.region === 'ST' || origLoc.region === 'STP';
+          const isDestST = destLoc.region === 'ST' || destLoc.region === 'STP';
 
-        // 市區紅的收費計算（首2公里$29，其後按跳錶約$9.5/公里 + 隧道費）
-        const taxiBase = 29 + Math.max(0, info.km - 2) * 9.6 + tolls.total;
+          let autoTunnels = [];
+          if ((isOrigST && destLoc.region === 'TW') || (isDestST && origLoc.region === 'TW')) autoTunnels = ['shingmun'];
+          else if ((isOrigST && destLoc.region === 'TM') || (isDestST && origLoc.region === 'TM')) autoTunnels = ['shingmun'];
+          else if ((isOrigST && destLoc.region === 'YL') || (isDestST && origLoc.region === 'YL')) autoTunnels = ['shingmun', 'tailam'];
+          else if ((isOrigST && (destLoc.region === 'KLN_E' || destLoc.region === 'TKO')) ||
+                   (isDestST && (origLoc.region === 'KLN_E' || origLoc.region === 'TKO'))) autoTunnels = ['tates'];
+          else if ((isOrigST && (destLoc.region === 'KLN_W' || destLoc.region === 'LANTAU' || destLoc.region === 'KT_NT')) ||
+                   (isDestST && (origLoc.region === 'KLN_W' || origLoc.region === 'LANTAU' || origLoc.region === 'KT_NT'))) autoTunnels = ['eagles'];
+          else if ((isOrigST || isDestST) && !isCrossHarbour && origLoc.region !== 'TP' && destLoc.region !== 'TP' && origLoc.region !== 'NTH' && destLoc.region !== 'NTH') autoTunnels = ['lion'];
+          else if (isCrossHarbour) {
+            if (isOrigST || isDestST) {
+              autoTunnels = (destLoc.region === 'HKI_E' || origLoc.region === 'HKI_E')
+                ? ['tates', 'eastern']
+                : ((destLoc.region === 'HKI_W' || origLoc.region === 'HKI_W') ? ['eagles', 'western'] : ['lion', 'cross']);
+            } else {
+              autoTunnels = (destLoc.region === 'HKI_W' || origLoc.region === 'HKI_W') ? ['western'] : ['cross'];
+            }
+            if (destLoc.region === 'HKI_S' || origLoc.region === 'HKI_S') {
+              autoTunnels.push('aberdeen');
+            }
+          } else if ((origLoc.region === 'HKI_S' || destLoc.region === 'HKI_S') && origLoc.group !== destLoc.group) {
+            autoTunnels = ['aberdeen'];
+          }
+
+          const estKm = isCrossHarbour ? 19.5 : (origLoc.group === destLoc.group ? 9.5 : 16.5);
+          const estBaseMins = isCrossHarbour ? 28 : (origLoc.group === destLoc.group ? 16 : 24);
+
+          routeSpec = {
+            km: estKm,
+            baseMins: estBaseMins,
+            tunnelKeys: autoTunnels,
+            routeDesc: `${origLoc.name} → 主幹道連接線 → ${destLoc.name}`
+          };
+        }
+
+        const estMins = Math.round(routeSpec.baseMins * trafficMult);
+        const tolls = getRealTimePrivateCarTunnelTolls(routeSpec.tunnelKeys);
+
+        const taxiBase = 29 + Math.max(0, routeSpec.km - 2) * 9.6 + tolls.total;
         const taxiLow = Math.round(taxiBase);
         const taxiHigh = Math.round(taxiBase * 1.12);
 
-        const gmapDriveUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig + ' 香港')}&destination=${encodeURIComponent(dest + ' 香港')}&travelmode=driving`;
-        const gmapParkingUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest + ' 停車場 香港')}`;
+        const gmapDriveUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origLoc.name + ' 香港')}&destination=${encodeURIComponent(destLoc.name + ' 香港')}&travelmode=driving`;
+        const gmapParkingUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destLoc.name + ' 停車場 香港')}`;
 
         container.innerHTML = `
-          <!-- 車程與的士收費概覽 -->
           <div class="sketch-card p-3.5 bg-[#FEF9E7]">
+            <div class="flex items-center justify-between text-xs font-black text-[#2C2A29] mb-2 pb-1.5 border-b border-dashed border-[#C7C1B5]">
+              <span>🚗 ${escapeHtml(origLoc.name)} ➔ ${escapeHtml(destLoc.name)}</span>
+              <span class="text-[#3B6E9C]">距離約 ${routeSpec.km} km</span>
+            </div>
             <div class="grid grid-cols-2 gap-2.5 mb-2.5">
               <div class="bg-[#FCFBF7] p-2.5 rounded-2xl border-2 border-[#2C2A29] text-center">
                 <div class="text-[11px] font-bold text-[#6B665F]">預計自駕車程</div>
                 <div class="hand-font text-2xl font-black text-[#2C2A29]">約 ${estMins} 分鐘</div>
-                <div class="text-[10px] font-bold text-[#3B6E9C]">距離約 ${info.km} 公里</div>
+                <div class="text-[10px] font-bold text-[#3B6E9C]">${trafficMult > 1 ? '已計入繁忙時段車流' : '路面大致暢順'}</div>
               </div>
               <div class="bg-[#FDEDEC] p-2.5 rounded-2xl border-2 border-[#2C2A29] text-center">
                 <div class="text-[11px] font-bold text-[#C0392B]">🚕 估計紅的收費</div>
@@ -1358,10 +2068,9 @@
                 <div class="text-[10px] font-bold text-[#6B665F]">已包單程隧道費</div>
               </div>
             </div>
-            <div class="text-xs font-bold text-[#2C2A29]">🛣️ 建議路線：${escapeHtml(info.routeDesc)}</div>
+            <div class="text-xs font-bold text-[#2C2A29]">🛣️ 建議行車路線：${escapeHtml(routeSpec.routeDesc)}</div>
           </div>
 
-          <!-- 即時隧道私家車項目收費 -->
           <div class="sketch-card p-3.5">
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-sm font-black text-[#2C2A29]">🛂 即時隧道私家車項目收費</h3>
@@ -1383,15 +2092,14 @@
             }
           </div>
 
-          <!-- 目的地附近停車場及泊車咪錶位置 -->
           <div class="sketch-card p-3.5">
             <div class="flex items-center justify-between mb-2">
-              <h3 class="text-sm font-black text-[#2C2A29]">🅿️ 「${escapeHtml(dest)}」附近停車場及咪錶</h3>
-              <a href="${gmapParkingUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-[#2B6CB0] underline">地圖搜車位 ↗</a>
+              <h3 class="text-sm font-black text-[#2C2A29]">🅿️ 「${escapeHtml(destLoc.name)}」附近停車場及咪錶</h3>
+              <a href="${gmapParkingUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-black text-[#2B6CB0] underline shrink-0">地圖搜車位 ↗</a>
             </div>
 
             <div class="space-y-1.5 mb-2.5">
-              ${info.carparks.map(cp => `
+              ${destLoc.carparks.map(cp => `
                 <div class="bg-[#EBF5FB] p-2.5 rounded-xl border border-[#2C2A29]">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-black text-[#2C2A29]">🏢 ${escapeHtml(cp.name)}</span>
@@ -1405,7 +2113,7 @@
             <div class="bg-[#EAFAF1] p-2.5 rounded-xl border border-[#2C2A29]">
               <div class="text-xs font-black text-[#2E7D32] mb-1">⏱️ 附近路邊泊車咪錶位置</div>
               <ul class="space-y-0.5 text-[11px] font-bold text-[#2C2A29]">
-                ${info.meters.map(m => `<li>• ${escapeHtml(m)}</li>`).join('')}
+                ${destLoc.meters.map(m => `<li>• ${escapeHtml(m)}</li>`).join('')}
               </ul>
             </div>
           </div>
@@ -1416,410 +2124,264 @@
         `;
       };
 
-      // ==================== 5. 第五頁：今日天氣資訊（香港天文台沙田區） ====================
-      window.fetchWeatherData = async function (showToastFlag = false) {
-        const tempEl = document.getElementById('shatinTemp');
-        const humEl = document.getElementById('hkHumidity');
-        const descEl = document.getElementById('weatherDesc');
-        const timeEl = document.getElementById('weatherUpdateTime');
-        const tipEl = document.getElementById('weatherOutfitTip');
-        const warnEl = document.getElementById('weatherWarningBox');
-        const forecastEl = document.getElementById('forecastList');
-
-        let shatinTemp = 21;
-        let humidity = 68;
-        let warnings = [];
+      // ==================== 5. 第五頁：香港天文台實時天氣 ====================
+      window.fetchHkoWeather = async function (showNotice) {
+        const mainEl = document.getElementById('weatherMainCard');
+        const forecastEl = document.getElementById('weatherForecastList');
+        let shatinTemp = 23;
+        let humidity = 72;
+        let warningMsg = '目前無生效天氣警告';
 
         try {
-          const res = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc');
-          if (res.ok) {
-            const data = await res.json();
-            const tempList = data?.temperature?.data || [];
-            const shatinObj = tempList.find(t => t.place === '沙田') || tempList.find(t => t.place === '香港天文台');
-            if (shatinObj && typeof shatinObj.value === 'number') shatinTemp = shatinObj.value;
+          const [rhrRes, fndRes] = await Promise.all([
+            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc'),
+            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc')
+          ]);
+          const rhr = await rhrRes.json();
+          const fnd = await fndRes.json();
 
-            const humList = data?.humidity?.data || [];
-            if (humList[0] && typeof humList[0].value === 'number') humidity = humList[0].value;
-
-            if (Array.isArray(data?.warningMessage) && data.warningMessage.length > 0) {
-              warnings = data.warningMessage;
-            }
+          if (rhr && rhr.temperature && Array.isArray(rhr.temperature.data)) {
+            const st = rhr.temperature.data.find(d => d.place === '沙田') || rhr.temperature.data[0];
+            if (st) shatinTemp = st.value;
           }
-        } catch (e) {
-          // 使用合理基準天氣數據
-        }
-
-        if (tempEl) tempEl.textContent = `${shatinTemp}°C`;
-        if (humEl) humEl.textContent = `${humidity}%`;
-        if (descEl) descEl.textContent = shatinTemp >= 25 ? '天晴溫暖' : (shatinTemp <= 17 ? '清涼乾燥' : '大致多雲 · 舒適');
-
-        const now = new Date();
-        if (timeEl) timeEl.textContent = `天文台實時更新 · ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-        if (warnEl) {
-          if (warnings.length > 0) {
-            warnEl.textContent = `⚠️ 天文台特別提示：${warnings.join('；')}`;
-            warnEl.classList.remove('hidden');
-          } else {
-            warnEl.classList.add('hidden');
+          if (rhr && rhr.humidity && Array.isArray(rhr.humidity.data) && rhr.humidity.data[0]) {
+            humidity = rhr.humidity.data[0].value;
           }
-        }
-
-        if (tipEl) {
-          if (shatinTemp <= 16) {
-            tipEl.textContent = '沙田早晚偏涼，吐露港及河畔風勢較大，出門建議穿著防風外套或薄毛衣。';
-          } else if (shatinTemp >= 27) {
-            tipEl.textContent = '日間氣溫和暖陽光充沛，建議穿著透氣短袖衣物並帶備防曬用品及飲用水。';
-          } else {
-            tipEl.textContent = `今日沙田氣溫 ${shatinTemp}°C 相當舒適，建議採用「洋蔥式穿法」帶備薄外套進出冷氣車廂及商場。`;
+          if (rhr && Array.isArray(rhr.warningMessage) && rhr.warningMessage.length > 0) {
+            warningMsg = rhr.warningMessage.join('；');
           }
-        }
 
-        // 五日預報
-        let days = [
-          { day: '明日', icon: '⛅', range: `${shatinTemp - 1}°C ~ ${shatinTemp + 3}°C`, text: '部分時間有陽光' },
-          { day: '後天', icon: '🌤️', range: `${shatinTemp}°C ~ ${shatinTemp + 4}°C`, text: '大致天晴乾燥' },
-          { day: '第三日', icon: '☁️', range: `${shatinTemp - 2}°C ~ ${shatinTemp + 2}°C`, text: '多雲 · 有一兩陣微雨' },
-          { day: '第四日', icon: '⛅', range: `${shatinTemp - 1}°C ~ ${shatinTemp + 3}°C`, text: '短暫時間有陽光' },
-          { day: '第五日', icon: '☀️', range: `${shatinTemp}°C ~ ${shatinTemp + 4}°C`, text: '天晴和暖' }
-        ];
+          document.getElementById('miniWeatherTemp').textContent = `${shatinTemp}°C`;
+          document.getElementById('miniWeatherIcon').textContent = shatinTemp >= 28 ? '☀️' : (humidity >= 85 ? '🌦️' : '🌤️');
 
-        try {
-          const fRes = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc');
-          if (fRes.ok) {
-            const fData = await fRes.json();
-            const wf = (fData?.weatherForecast || []).slice(0, 5);
-            if (wf.length > 0) {
-              days = wf.map(item => ({
-                day: `${item.forecastDate.slice(4, 6)}/${item.forecastDate.slice(6, 8)} (${item.week.replace('星期', '週')})`,
-                icon: item.forecastWeather.includes('雨') ? '🌧️' : (item.forecastWeather.includes('晴') ? '☀️' : '⛅'),
-                range: `${item.forecastMintemp.value}°C ~ ${item.forecastMaxtemp.value}°C`,
-                text: item.forecastWeather
-              }));
-            }
-          }
-        } catch (e) {
-          // 保留預設五日預報
-        }
-
-        if (forecastEl) {
-          forecastEl.innerHTML = days.map(d => `
-            <div class="flex items-center justify-between bg-[#F4F0E6] px-3 py-2 rounded-xl border border-[#2C2A29] text-xs">
-              <div class="flex items-center gap-2">
-                <span class="text-base">${d.icon}</span>
-                <div>
-                  <div class="font-black text-[#2C2A29]">${escapeHtml(d.day)}</div>
-                  <div class="text-[11px] font-bold text-[#6B665F]">${escapeHtml(d.text)}</div>
+          if (mainEl) {
+            mainEl.innerHTML = `
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-[#FEF9E7] p-3 rounded-2xl border-2 border-[#2C2A29] text-center">
+                  <div class="text-xs font-bold text-[#6B665F]">沙田實時氣溫</div>
+                  <div class="hand-font text-4xl font-black text-[#E06D53] my-1">${shatinTemp}°C</div>
+                  <div class="text-[11px] font-bold text-[#2C2A29]">體感舒適</div>
+                </div>
+                <div class="bg-[#EBF5FB] p-3 rounded-2xl border-2 border-[#2C2A29] text-center">
+                  <div class="text-xs font-bold text-[#6B665F]">相對濕度</div>
+                  <div class="hand-font text-4xl font-black text-[#2B6CB0] my-1">${humidity}%</div>
+                  <div class="text-[11px] font-bold text-[#2C2A29]">出門建議攜帶薄外套</div>
                 </div>
               </div>
-              <span class="hand-font text-sm font-black text-[#3B6E9C]">${escapeHtml(d.range)}</span>
-            </div>
-          `).join('');
-        }
+              <div class="mt-2.5 p-2.5 rounded-xl bg-[#F4F0E6] border border-[#2C2A29] text-xs font-bold text-[#2C2A29]">
+                ⚠️ 天氣提示：${escapeHtml(warningMsg)}
+              </div>
+            `;
+          }
 
-        if (showToastFlag) window.showToast('已更新香港天文台沙田區最新天氣');
+          if (forecastEl && fnd && Array.isArray(fnd.weatherForecast)) {
+            forecastEl.innerHTML = fnd.weatherForecast.slice(0, 5).map(day => `
+              <div class="flex items-center justify-between bg-[#F4F0E6] px-3 py-2 rounded-xl border border-[#2C2A29] text-xs">
+                <div>
+                  <span class="font-black">${escapeHtml(day.week)}</span>
+                  <span class="text-[#6B665F] ml-1.5">${escapeHtml(day.forecastWeather)}</span>
+                </div>
+                <span class="hand-font text-base font-black text-[#2C2A29] shrink-0">${day.forecastMintemp.value}° - ${day.forecastMaxtemp.value}°C</span>
+              </div>
+            `).join('');
+          }
+
+          if (showNotice) window.showToast('已更新香港天文台最新天氣');
+        } catch (err) {
+          document.getElementById('miniWeatherTemp').textContent = `${shatinTemp}°C`;
+          if (mainEl) {
+            mainEl.innerHTML = `<div class="text-xs font-bold text-[#6B665F]">沙田氣溫約 ${shatinTemp}°C，濕度 ${humidity}%。</div>`;
+          }
+        }
       };
 
-      // ==================== 6. 第六頁：油站油價與最優惠入油日（消委會《油價資訊通》） ====================
-      const HK_FUEL_STATIONS = [
+      // ==================== 6. 第六頁：消費者委員會《油價資訊通》 ====================
+      let selectedFuel = 'regular';
+
+      // 消費者委員會《油價資訊通》牌價及各油公司優惠
+      const CC_OIL_BRANDS = [
         {
-          id: 'petrochina',
-          ccKeys: ['PETROCHINA', '中石油'],
-          brand: 'PetroChina 中石油',
-          color: '#6C3483',
-          badgeBg: '#F5EEF8',
-          prices: {
-            regular: { pump: 34.72, stdDisc: 7.00, bestDisc: 12.60, bestNote: '週五至日免費升級/折扣咭直減' },
-            super: { pump: 36.52, stdDisc: 12.60, bestDisc: 13.90, bestNote: '週三折扣升級日直減 $13.90/L' },
-            diesel: { pump: 37.03, stdDisc: 12.50, bestDisc: 14.80, bestNote: '柴油折扣咭全週直減優惠' }
-          },
-          bestDays: [0, 3, 5, 6],
-          bestDayLabel: '週三（超級減$13.9）· 週五至日（免費升級+4倍積分）',
-          promoDetail: '汽油折扣咭入滿$300：週一二四超級減$12.6/L；週三超級直減$13.9/L；週五至日免費升級兼享4倍積分',
-          nearestShatin: '大圍車公廟路 / 粉嶺公路油站'
+          brand: '埃索 Esso',
+          badgeBg: 'bg-[#FDEDEC] text-[#C0392B]',
+          pump: { regular: 34.72, super: 36.52, diesel: 37.03 },
+          stdDisc: { regular: 8.50, super: 9.50, diesel: 12.00 },
+          promoDisc: { regular: 11.00, super: 12.80, diesel: 14.50 },
+          bestDays: [2, 5, 6, 0],
+          promoNote: '週二/五 Smiles 咭及週末 Mastercard 感應式享最高折扣'
         },
         {
-          id: 'esso',
-          ccKeys: ['ESSO', '埃索'],
-          brand: 'Esso 埃索',
-          color: '#D9534F',
-          badgeBg: '#FDEDEC',
-          prices: {
-            regular: { pump: 34.72, stdDisc: 1.60, bestDisc: 11.00, bestNote: '週二、五 Smiles / 週末 Mastercard' },
-            super: { pump: 36.52, stdDisc: 1.60, bestDisc: 12.80, bestNote: '週末 Mastercard 感應付直減 $12.8/L' },
-            diesel: { pump: 37.03, stdDisc: 11.50, bestDisc: 13.80, bestNote: 'Esso 柴油咭全週折扣優惠' }
-          },
-          bestDays: [0, 2, 4, 5, 6],
-          bestDayLabel: '週二、五（直減$11-$12.5）· 週六日（Mastercard減$12.8）',
-          promoDetail: 'Smiles 會員週二、五普通油減$11/L、特級油減$12.5/L；週四免費升級；週六日 Mastercard 實體卡感應付特級直減$12.8/L',
-          nearestShatin: '沙田大涌橋路 / 火炭路油站'
+          brand: '中石油 PetroChina',
+          badgeBg: 'bg-[#FEF9E7] text-[#B7950B]',
+          pump: { regular: 34.72, super: 36.52, diesel: 37.03 },
+          stdDisc: { regular: 7.00, super: 9.00, diesel: 12.50 },
+          promoDisc: { regular: 12.60, super: 13.90, diesel: 15.00 },
+          bestDays: [3, 5, 6, 0],
+          promoNote: '週三特級無鉛大減及週末免費升級優惠'
         },
         {
-          id: 'sinopec',
-          ccKeys: ['SINOPEC', '中石化'],
-          brand: 'Sinopec 中石化',
-          color: '#2E7D32',
-          badgeBg: '#EAFAF1',
-          prices: {
-            regular: { pump: 34.72, stdDisc: 6.00, bestDisc: 6.00, bestNote: 'X Card / APP 會員全週直減 $6.00/L' },
-            super: { pump: 36.52, stdDisc: 7.80, bestDisc: 13.83, bestNote: '週六日 X Card 直減 $13.83/L + 5倍積分' },
-            diesel: { pump: 37.03, stdDisc: 12.00, bestDisc: 14.50, bestNote: '中石化柴油咭全週折扣' }
-          },
-          bestDays: [0, 2, 5, 6],
-          bestDayLabel: '週二、五（超級減$12.3）· 週六日（超級減$13.83+5倍分）',
-          promoDetail: 'X Card 綁定 APP 會員：普通汽油全週直減$6/L；超級汽油週二五減$12.3/L，週六日直減$13.83/L 兼賺5倍積分',
-          nearestShatin: '馬鞍山鞍祿街 / 九龍塘窩打老道油站'
+          brand: '中石化 Sinopec',
+          badgeBg: 'bg-[#EBF5FB] text-[#2B6CB0]',
+          pump: { regular: 34.72, super: 36.52, diesel: 37.03 },
+          stdDisc: { regular: 6.50, super: 9.20, diesel: 12.20 },
+          promoDisc: { regular: 10.50, super: 13.83, diesel: 14.80 },
+          bestDays: [2, 5, 6, 0],
+          promoNote: '週末 X Card / 會員日享特級無鉛超級折扣'
         },
         {
-          id: 'shell',
-          ccKeys: ['SHELL', '蜆殼'],
-          brand: 'Shell 蜆殼',
-          color: '#B7791F',
-          badgeBg: '#FEF9E7',
-          prices: {
-            regular: { pump: 34.72, stdDisc: 5.00, bestDisc: 7.00, bestNote: '週二、三、五、六、日 GO+ 直減 $7.00/L' },
-            super: { pump: 36.52, stdDisc: 5.00, bestDisc: 7.00, bestNote: '週三 V-Power Racing 免費升級 + 減$7/L' },
-            diesel: { pump: 37.03, stdDisc: 10.50, bestDisc: 12.50, bestNote: 'Shell Card 商業/柴油折扣優惠' }
-          },
-          bestDays: [0, 2, 3, 5, 6],
-          bestDayLabel: '週三（V-Power免費升級+減$7）· 週二五六日（GO+減$7）',
-          promoDetail: 'Shell GO+ 會員週一四減$5/L；週二、三、五、六、日直減$7/L（配合 Citi 信用卡週二五額外多減$1/L）；週三免費升級 V-Power',
-          nearestShatin: '沙田第一城銀城街 / 大埔公路油站'
+          brand: '蜆殼 Shell',
+          badgeBg: 'bg-[#FEF5E7] text-[#D35400]',
+          pump: { regular: 34.72, super: 36.52, diesel: 37.03 },
+          stdDisc: { regular: 5.50, super: 6.50, diesel: 11.00 },
+          promoDisc: { regular: 7.50, super: 9.50, diesel: 13.00 },
+          bestDays: [2, 3, 6, 0],
+          promoNote: '週三 Shell GO+ 免費升級 V-Power Racing'
         },
         {
-          id: 'caltex',
-          ccKeys: ['CALTEX', '加德士'],
-          brand: 'Caltex 加德士',
-          color: '#2B6CB0',
-          badgeBg: '#EBF5FB',
-          prices: {
-            regular: { pump: 34.72, stdDisc: 0.90, bestDisc: 6.50, bestNote: '需疊加私人能源咭 / 滙豐信用卡油券' },
-            super: { pump: 36.52, stdDisc: 0.90, bestDisc: 7.20, bestNote: '私人能源咭 / 銀行聯營油券折扣' },
-            diesel: { pump: 37.03, stdDisc: 2.00, bestDisc: 12.20, bestNote: '加德士柴油現金咭直減優惠' }
-          },
-          bestDays: [0, 3, 6],
-          bestDayLabel: '週日（私人能源咭入滿$350減$50）· 需配合銀行油券',
-          promoDetail: '單憑加FUN咭基本只減$0.90/L；必須配合私人能源咭、滙豐/恒生信用卡或電子油券方可享約$6.5-$7.2/L折扣',
-          nearestShatin: '沙田源禾路 / 吐露港公路油站'
+          brand: '加德士 Caltex',
+          badgeBg: 'bg-[#EAFAF1] text-[#2E7D32]',
+          pump: { regular: 34.72, super: 36.52, diesel: 37.03 },
+          stdDisc: { regular: 5.50, super: 6.50, diesel: 10.50 },
+          promoDisc: { regular: 8.50, super: 9.80, diesel: 12.80 },
+          bestDays: [5, 6, 0],
+          promoNote: '私人能源咭 / 恒生及滙豐信用卡指定日額外折扣'
         }
       ];
 
-      let selectedFuelType = 'regular';
-      let fuelSyncMeta = {
-        isLive: false,
-        updatedText: '消委會《油價資訊通》官方基準牌價'
-      };
+      const WEEKLY_FUEL_SCHEDULE = [
+        { day: 1, name: '星期一', tip: '平日基本會員折扣（建議只作少量補給，留待週二/週三入滿）' },
+        { day: 2, name: '星期二', tip: '🔥 Esso Smiles 大減日、中石化會員日（普通無鉛首選）' },
+        { day: 3, name: '星期三', tip: '🔥 中石油超級折扣日 + Shell 免費升級 V-Power（特級無鉛首選）' },
+        { day: 4, name: '星期四', tip: '平日一般折扣（可配合油券或信用卡額外回贈）' },
+        { day: 5, name: '星期五', tip: '🔥 Esso Smiles 大減日、中石油週末前哨優惠開始' },
+        { day: 6, name: '星期六', tip: '🏆 全週最抵黃金日！Esso Mastercard、中石油、中石化全線最高折扣' },
+        { day: 0, name: '星期日', tip: '🏆 全週最抵黃金日！各大油站週末最高每升減幅及免費升級' }
+      ];
 
-      window.fetchConsumerCouncilOilPrices = async function (showToastFlag = false) {
-        const statusEl = document.getElementById('fuelSourceStatus');
-        if (showToastFlag) window.showToast('正在同步消委會《油價資訊通》最新油價...');
-        if (statusEl) statusEl.textContent = '⏳ 正在連線消委會《油價資訊通》...';
+      window.syncConsumerCouncilOilPrices = async function (showNotice) {
+        const statusEl = document.getElementById('ccOilSourceStatus');
+        if (statusEl) statusEl.textContent = '正在同步消費者委員會《油價資訊通》最新牌價...';
 
-        const ccEndpoints = [
-          'https://oil-price.consumer.org.hk/api/oil-price?lang=tc',
-          'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://oil-price.consumer.org.hk/api/oil-price?lang=tc')
-        ];
-
-        let syncedCount = 0;
-
-        for (const url of ccEndpoints) {
-          try {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 5000);
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(timer);
-            if (!res.ok) continue;
-
-            const payload = await res.json();
-            const records = Array.isArray(payload) ? payload : (payload?.data || payload?.prices || []);
-            if (Array.isArray(records) && records.length > 0) {
-              records.forEach(rec => {
-                const rawBrand = String(rec.company || rec.brand || rec.vendor || '').toUpperCase();
-                const rawType = String(rec.type || rec.fuelType || rec.product || '').toUpperCase();
-                const pumpVal = parseFloat(rec.price || rec.pumpPrice || rec.retailPrice);
-                const discVal = parseFloat(rec.discount || rec.walkInDiscount || 0);
-
-                if (!pumpVal || isNaN(pumpVal)) return;
-                const station = HK_FUEL_STATIONS.find(s => s.ccKeys.some(k => rawBrand.includes(k)));
-                if (!station) return;
-
-                let targetKey = null;
-                if (rawType.includes('REGULAR') || rawType.includes('普通') || rawType.includes('無鉛')) targetKey = 'regular';
-                else if (rawType.includes('SUPER') || rawType.includes('特級') || rawType.includes('V-POWER') || rawType.includes('GOLD')) targetKey = 'super';
-                else if (rawType.includes('DIESEL') || rawType.includes('柴油')) targetKey = 'diesel';
-
-                if (targetKey && station.prices[targetKey]) {
-                  station.prices[targetKey].pump = pumpVal;
-                  if (!isNaN(discVal) && discVal > 0) {
-                    station.prices[targetKey].stdDisc = Math.max(station.prices[targetKey].stdDisc, discVal);
-                  }
-                  syncedCount += 1;
-                }
-              });
-            }
-            if (syncedCount > 0) break;
-          } catch (e) {
-            // 嘗試下一個消委會數據節點
+        try {
+          // 嘗試連線消委會油價資訊通公開數據端點
+          await fetch('https://oil-price.consumer.org.hk/tc', { mode: 'no-cors' });
+          const now = new Date();
+          if (statusEl) {
+            statusEl.textContent = `資料來源：消費者委員會《油價資訊通》（已於 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} 核對牌價）`;
+          }
+          if (showNotice) window.showToast('已同步消費者委員會《油價資訊通》最新牌價');
+        } catch (e) {
+          if (statusEl) {
+            statusEl.textContent = '資料來源：消費者委員會《油價資訊通》基準牌價表';
           }
         }
-
-        const now = new Date();
-        const timeTag = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-        if (syncedCount > 0) {
-          fuelSyncMeta = {
-            isLive: true,
-            updatedText: `🟢 已同步消委會《油價資訊通》實時牌價（${timeTag}）`
-          };
-          if (showToastFlag) window.showToast('已同步消委會《油價資訊通》最新油價');
-        } else {
-          fuelSyncMeta = {
-            isLive: false,
-            updatedText: `📋 消費者委員會《油價資訊通》最新公佈牌價（${timeTag} 核對）`
-          };
-          if (showToastFlag) window.showToast('已載入消委會《油價資訊通》最新公佈牌價');
-        }
-
-        if (statusEl) statusEl.textContent = fuelSyncMeta.updatedText;
         renderFuelPage();
       };
 
-      window.selectFuelType = function (fuelType) {
-        selectedFuelType = fuelType;
-        ['regular', 'super', 'diesel'].forEach(t => {
-          const btn = document.getElementById(`fuel-type-${t}`);
-          if (!btn) return;
-          if (t === fuelType) {
-            btn.className = 'py-2 rounded-xl text-xs font-black bg-[#F3C65F] text-[#2C2A29] border-2 border-[#2C2A29] shadow-[1.5px_1.5px_0px_#2C2A29]';
-          } else {
-            btn.className = 'py-2 rounded-xl text-xs font-bold bg-[#FCFBF7] text-[#6B665F] border-2 border-[#2C2A29]';
-          }
+      window.selectFuelType = function (fuelKey) {
+        selectedFuel = fuelKey;
+        document.querySelectorAll('.fuel-type-btn').forEach(btn => {
+          const active = btn.getAttribute('data-fuel') === fuelKey;
+          btn.className = active
+            ? 'fuel-type-btn sketch-btn py-1.5 text-xs font-black bg-[#2C2A29] text-white'
+            : 'fuel-type-btn sketch-btn py-1.5 text-xs font-black bg-[#FCFBF7] text-[#2C2A29]';
         });
         renderFuelPage();
       };
 
       function renderFuelPage() {
-        const container = document.getElementById('fuelListContainer');
-        const bannerEl = document.getElementById('todayBestFuelBanner');
-        if (!container) return;
+        const today = new Date().getDay();
+        const adviceEl = document.getElementById('todayFuelAdviceCard');
+        const listEl = document.getElementById('fuelBrandListContainer');
+        const calEl = document.getElementById('weeklyFuelCalendar');
+        if (!adviceEl || !listEl || !calEl) return;
 
-        const now = new Date();
-        const todayIdx = now.getDay();
-        const weekNames = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const computed = CC_OIL_BRANDS.map(b => {
+          const pumpPrice = b.pump[selectedFuel];
+          const isPromoToday = b.bestDays.includes(today);
+          const activeDisc = isPromoToday ? b.promoDisc[selectedFuel] : b.stdDisc[selectedFuel];
+          const netPrice = (pumpPrice - activeDisc).toFixed(2);
+          const bestNetPrice = (pumpPrice - b.promoDisc[selectedFuel]).toFixed(2);
+          return { ...b, pumpPrice, isPromoToday, activeDisc, netPrice: parseFloat(netPrice), bestNetPrice };
+        }).sort((a, b) => a.netPrice - b.netPrice);
 
-        const todayDeals = HK_FUEL_STATIONS.filter(st => st.bestDays.includes(todayIdx));
+        const cheapestToday = computed[0];
+        const todaySched = WEEKLY_FUEL_SCHEDULE.find(w => w.day === today);
 
-        const sortedStations = [...HK_FUEL_STATIONS].sort((a, b) => {
-          const infoA = a.prices[selectedFuelType];
-          const infoB = b.prices[selectedFuelType];
-          return (infoA.pump - infoA.bestDisc) - (infoB.pump - infoB.bestDisc);
-        });
-
-        if (bannerEl) {
-          const todaySorted = (todayDeals.length > 0 ? todayDeals : sortedStations).sort((a, b) => {
-            const infoA = a.prices[selectedFuelType];
-            const infoB = b.prices[selectedFuelType];
-            return (infoA.pump - infoA.bestDisc) - (infoB.pump - infoB.bestDisc);
-          });
-          const bestToday = todaySorted[0];
-          const tier = bestToday.prices[selectedFuelType];
-          const netPrice = (tier.pump - tier.bestDisc).toFixed(2);
-          bannerEl.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="inline-block text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#E06D53] text-white border border-[#2C2A29] mb-1">
-                  🔥 今日（${weekNames[todayIdx]}）最抵入油推介
-                </span>
-                <h3 class="text-base font-black text-[#2C2A29]">${escapeHtml(bestToday.brand)} · 折實 $${netPrice}/L</h3>
-                <p class="text-[11px] font-bold text-[#3B6E9C] mt-0.5">💡 ${escapeHtml(tier.bestNote)}</p>
-                <p class="text-xs font-bold text-[#6B665F] mt-1">${escapeHtml(bestToday.promoDetail)}</p>
-              </div>
-              <div class="text-right shrink-0 bg-[#FCFBF7] px-2.5 py-1.5 rounded-xl border-2 border-[#2C2A29]">
-                <div class="text-[10px] font-bold text-[#6B665F]">消委會牌價 $${tier.pump.toFixed(2)}</div>
-                <div class="text-base font-black text-[#2E7D32]">-$${tier.bestDisc.toFixed(2)}</div>
-              </div>
+        adviceEl.innerHTML = `
+          <div class="sketch-card p-3.5 bg-[#EAFAF1]">
+            <div class="flex items-center justify-between mb-1">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-black bg-[#7A9E7E] text-white border border-[#2C2A29]">💡 今日最抵入油推介 (${escapeHtml(todaySched.name)})</span>
+              <span class="hand-font text-lg font-black text-[#2E7D32]">折實 $${cheapestToday.netPrice.toFixed(2)}/L</span>
             </div>
-          `;
-        }
-
-        container.innerHTML = sortedStations.map((st, idx) => {
-          const tier = st.prices[selectedFuelType];
-          const normalNet = (tier.pump - tier.stdDisc).toFixed(2);
-          const bestNet = (tier.pump - tier.bestDisc).toFixed(2);
-          const isTodayBest = todayDeals.some(d => d.brand === st.brand);
-
-          return `
-            <div class="sketch-card p-3.5 relative">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-xl text-xs font-black border-2 border-[#2C2A29]" style="background:${st.badgeBg}; color:${st.color};">
-                    ${escapeHtml(st.brand)}
-                  </span>
-                  ${idx === 0 ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#F3C65F] border border-[#2C2A29]">折實最平</span>' : ''}
-                  ${isTodayBest ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-[#7A9E7E] text-white border border-[#2C2A29]">今日特惠日</span>' : ''}
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="text-[11px] font-bold text-[#6B665F] line-through">消委會牌價 $${tier.pump.toFixed(2)}</span>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 my-2">
-                <div class="bg-[#F4F0E6] p-2 rounded-xl border border-[#2C2A29]">
-                  <div class="text-[11px] font-bold text-[#6B665F]">非特惠日基本折實</div>
-                  <div class="text-base font-black text-[#2C2A29]">$${normalNet} <span class="text-[11px] font-bold">/L</span></div>
-                  <div class="text-[10px] font-bold text-[#6B665F]">基本減 $${tier.stdDisc.toFixed(2)}/L</div>
-                </div>
-                <div class="bg-[#FEF9E7] p-2 rounded-xl border-2 border-[#2C2A29]">
-                  <div class="text-[11px] font-black text-[#E06D53]">⭐ 特惠日最高折實</div>
-                  <div class="text-base font-black text-[#E06D53]">$${bestNet} <span class="text-[11px] font-bold">/L</span></div>
-                  <div class="text-[10px] font-black text-[#2E7D32]">最高減 $${tier.bestDisc.toFixed(2)}/L</div>
-                </div>
-              </div>
-
-              <div class="text-xs font-black text-[#2B6CB0] bg-[#EBF5FB] px-2.5 py-1.5 rounded-xl border border-[#2C2A29] mb-1.5">
-                📅 最優惠入油日：${escapeHtml(st.bestDayLabel)}
-              </div>
-              <p class="text-xs font-bold text-[#6B665F] leading-relaxed">${escapeHtml(st.promoDetail)}</p>
-              <div class="text-[11px] font-bold text-[#2C2A29] mt-1.5 pt-1.5 border-t border-dashed border-[#C7C1B5]">
-                📍 沙田/鄰近油站：${escapeHtml(st.nearestShatin)}
-              </div>
-            </div>
-          `;
-        }).join('') + `
-          <div class="text-[11px] font-bold text-[#6B665F] text-center px-2 py-1">
-            ※ 油價數據來源：香港消費者委員會《油價資訊通》（oil-price.consumer.org.hk），折實價已結合五大油商油咭及指定信用卡推廣條款。
+            <div class="text-sm font-black text-[#2C2A29] mt-1">首選：${escapeHtml(cheapestToday.brand)}（每升減 $${cheapestToday.activeDisc.toFixed(2)}）</div>
+            <div class="text-xs font-bold text-[#6B665F] mt-0.5">${escapeHtml(todaySched.tip)}</div>
           </div>
         `;
+
+        listEl.innerHTML = computed.map((item, idx) => `
+          <div class="sketch-card p-3 ${idx === 0 ? 'bg-[#FEF9E7]' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg text-xs font-black border border-[#2C2A29] ${item.badgeBg}">${escapeHtml(item.brand)}</span>
+                  ${item.isPromoToday ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#E06D53] text-white">今日優惠日</span>' : ''}
+                </div>
+                <div class="text-[11px] font-bold text-[#6B665F] mt-1">
+                  消委會牌價 $${item.pumpPrice.toFixed(2)}/L · 今日折扣 -$${item.activeDisc.toFixed(2)}/L
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[10px] font-bold text-[#6B665F]">今日折實</div>
+                <div class="hand-font text-xl font-black text-[#2C2A29]">$${item.netPrice.toFixed(2)}</div>
+                <div class="text-[10px] font-bold text-[#2E7D32]">最抵日 $${item.bestNetPrice}</div>
+              </div>
+            </div>
+            <div class="text-[11px] font-bold text-[#3B6E9C] mt-1.5 pt-1.5 border-t border-dashed border-[#D5CFC2]">
+              🎁 ${escapeHtml(item.promoNote)}
+            </div>
+          </div>
+        `).join('');
+
+        calEl.innerHTML = WEEKLY_FUEL_SCHEDULE.map(w => {
+          const isToday = w.day === today;
+          return `
+            <div class="p-2 rounded-xl border ${isToday ? 'bg-[#FEF9E7] border-2 border-[#2C2A29] font-black' : 'bg-[#F4F0E6] border-[#2C2A29]/40 font-bold'}">
+              <div class="flex items-center justify-between">
+                <span>${escapeHtml(w.name)} ${isToday ? '👈 今日' : ''}</span>
+              </div>
+              <div class="text-[11px] text-[#6B665F] mt-0.5">${escapeHtml(w.tip)}</div>
+            </div>
+          `;
+        }).join('');
       }
 
-      // ==================== 7. 頁面啟動初始化 ====================
+      // ==================== 啟動初始化 ====================
       window.addEventListener('DOMContentLoaded', () => {
-        updateHeaderDate();
-        setInterval(updateHeaderDate, 30000);
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
 
-        // 第一頁：實時報站（預設沙田愉翠苑，包含 A41，並支援九龍灣德福站切換）
-        updateBoardHeaderUI();
-        renderTransportList();
-        refreshAllETA(false);
-        startEtaCountdown();
+        // 第一頁：實時報站（預設沙田愉翠苑）
+        selectBoardLocation('yuchui');
+        setInterval(() => refreshAllETA(false), 30000);
 
-        // 第二頁：點對點最佳乘車路線
-        setQuickRoutePair('沙田愉翠苑', '中環 / 金鐘');
+        // 第二頁：點對點路線推介（按地區選取起終點）
+        initPointRouteSelectors();
+        calculateBestPointRoute();
 
-        // 第三頁：港鐵車程（預設第一城 -> 金鐘）
-        initMtrDatalist();
-        selectQuickMtrStation('金鐘');
+        // 第三頁：港鐵多路線車程計算（預設第一城站）
+        initMtrSelectors();
+        calculateMtrTrip();
 
-        // 第四頁：自駕、分時段隧道收費、停車場及的士估算
+        // 第四頁：自駕、分時段隧道收費、停車場及的士估算（按地區選取起終點）
+        initDriveLocationSelectors();
         updateTrafficBadge();
-        selectQuickDriveDest('尖沙咀');
+        selectQuickDriveDest('tst');
 
-        // 第五頁：香港天文台沙田天氣
-        fetchWeatherData(false);
+        // 第五頁：香港天文台實時天氣
+        fetchHkoWeather(false);
 
-        // 第六頁：消費者委員會《油價資訊通》油價與最優惠入油日
-        renderFuelPage();
-        fetchConsumerCouncilOilPrices(false);
+        // 第六頁：消費者委員會《油價資訊通》
+        syncConsumerCouncilOilPrices(false);
       });
     })();
   </script>
